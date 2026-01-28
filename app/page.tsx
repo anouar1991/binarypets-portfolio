@@ -2,6 +2,7 @@ import CatLogoAnimated from "@/components/CatLogoAnimated";
 import AgentCards from "@/components/AgentCards";
 import TechnicalShowcase from "@/components/TechnicalShowcase";
 import PlayWithPet from "@/components/PlayWithPet";
+import ContactForm from "@/components/ContactForm";
 
 export default function Home() {
   return (
@@ -64,14 +65,19 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-mono font-bold text-coral mb-6">
-            Hire a Trainer
-          </h2>
-          <p className="text-gray-300 font-sans">
-            Ready to deploy your own AI agents? Let&apos;s talk.
-          </p>
+      <section id="contact" className="min-h-screen flex items-center justify-center py-20 px-4">
+        <div className="w-full max-w-lg mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-mono font-bold text-coral mb-4">
+              Hire a Trainer
+            </h2>
+            <p className="text-gray-300 font-sans">
+              Ready to deploy your own AI agents? Let&apos;s talk.
+            </p>
+          </div>
+          <div className="bg-space-blue-100/50 backdrop-blur-sm border border-white/10 rounded-2xl p-6 md:p-8">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </>

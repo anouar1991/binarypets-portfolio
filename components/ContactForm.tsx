@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent, ChangeEvent, FocusEvent } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export interface ContactFormData {
   name: string;
@@ -9,6 +9,9 @@ export interface ContactFormData {
   company: string;
   message: string;
 }
+
+/** Submission state machine: idle → submitting → success/error */
+type SubmissionState = "idle" | "submitting" | "success" | "error";
 
 interface ContactFormProps {
   /** Callback when form is submitted with valid data */
@@ -47,6 +50,8 @@ export default function ContactForm({
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   /**
    * Validate email format using RFC 5322 simplified pattern
@@ -153,7 +158,18 @@ export default function ContactForm({
   }
 
   /**
-   * Handle form submission
+   * Reset form to initial state
+   */
+  function resetForm() {
+    setFormData({ name: "", email: "", company: "", message: "" });
+    setErrors({});
+    setTouched({});
+    setSubmissionState("idle");
+    setErrorMessage("");
+  }
+
+  /**
+   * Handle form submission with state management
    */
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -165,9 +181,39 @@ export default function ContactForm({
     const validationErrors = validateForm();
     setErrors(validationErrors);
 
-    // If no errors, submit
-    if (Object.keys(validationErrors).length === 0 && onSubmit) {
-      await onSubmit(formData);
+    // If errors, don't proceed
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    // Begin submission
+    setSubmissionState("submitting");
+    setErrorMessage("");
+
+    try {
+      // Call onSubmit callback if provided
+      if (onSubmit) {
+        await onSubmit(formData);
+      }
+
+      // Simulate network delay for demo purposes (only if no callback)
+      if (!onSubmit) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+
+      // Success - transition to success state and reset form
+      setSubmissionState("success");
+
+      // Reset form after showing success briefly
+      setTimeout(() => {
+        resetForm();
+      }, 3000);
+    } catch (err) {
+      // Handle submission error
+      setSubmissionState("error");
+      setErrorMessage(
+        err instanceof Error ? err.message : "Something went wrong. Please try again."
+      );
     }
   }
 
@@ -281,13 +327,73 @@ export default function ContactForm({
         <ErrorMessage id="message-error" message={errors.message} show={touched.message && !!errors.message} />
       </div>
 
+      {/* Submission error message */}
+      <AnimatePresence>
+        {submissionState === "error" && errorMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="p-3 bg-coral/20 border border-coral/40 rounded-lg"
+          >
+            <p className="text-sm font-sans text-coral">{errorMessage}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Success message */}
+      <AnimatePresence>
+        {submissionState === "success" && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="p-4 bg-electric-cyan/20 border border-electric-cyan/40 rounded-lg text-center"
+          >
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <svg className="w-5 h-5 text-electric-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              <span className="font-mono font-semibold text-electric-cyan">Message Sent!</span>
+            </div>
+            <p className="text-sm font-sans text-white/70">
+              Thanks for reaching out. We&apos;ll get back to you soon.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Submit button */}
       <button
         type="submit"
-        disabled={!isFormValid}
-        className="w-full px-6 py-3 bg-coral text-white font-mono font-semibold text-sm rounded-lg hover:bg-coral-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg hover:shadow-coral/20"
+        disabled={!isFormValid || submissionState === "submitting" || submissionState === "success"}
+        className="w-full px-6 py-3 bg-coral text-white font-mono font-semibold text-sm rounded-lg hover:bg-coral-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg hover:shadow-coral/20 flex items-center justify-center gap-2"
       >
-        Send Message
+        {submissionState === "submitting" ? (
+          <>
+            <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+                fill="none"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
+            </svg>
+            Sending...
+          </>
+        ) : submissionState === "success" ? (
+          "Sent!"
+        ) : (
+          "Send Message"
+        )}
       </button>
     </form>
   );

@@ -111,6 +111,11 @@ binaryPets/
 - [T-440] ARIA attributes (aria-invalid, aria-describedby) connect error messages to fields for screen reader accessibility
 - [T-440] Computed `isFormValid` property controls submit button disabled state - re-evaluated on every state change
 - [T-440] ErrorMessage component uses AnimatePresence-style animation (opacity + y transform) for smooth error appearance
+- [T-450] Form submission state machine pattern: idle → submitting → success → (auto-reset to) idle after 3 seconds
+- [T-450] AnimatePresence wraps conditional success/error messages for smooth enter/exit transitions
+- [T-450] Submit button reflects state: "Send Message" (idle) → "Sending..." with spinner (submitting) → "Sent!" (success)
+- [T-450] resetForm() clears formData, errors, touched state, and submissionState - call after success timeout
+- [T-450] Error handling with try/catch in handleSubmit captures both sync and async errors from onSubmit callback
 
 ## AnimateOnScroll Component API
 ```
