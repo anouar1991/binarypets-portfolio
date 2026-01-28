@@ -1,5 +1,6 @@
 import CatLogoAnimated from "@/components/CatLogoAnimated";
 import AgentCards from "@/components/AgentCards";
+import TechnicalShowcase from "@/components/TechnicalShowcase";
 
 export default function Home() {
   return (
@@ -51,16 +52,9 @@ export default function Home() {
         <AgentCards />
       </section>
 
-      {/* Case Studies Section */}
-      <section id="case-studies" className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-mono font-bold text-electric-cyan mb-6">
-            Technical Showcase
-          </h2>
-          <p className="text-gray-300 font-sans">
-            See how we&apos;ve deployed AI agents in real-world scenarios.
-          </p>
-        </div>
+      {/* Case Studies Section - Technical Showcase */}
+      <section id="case-studies" className="py-20 px-4">
+        <TechnicalShowcase />
       </section>
 
       {/* Demo Section */}

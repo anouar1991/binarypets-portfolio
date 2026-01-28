@@ -266,7 +266,7 @@ export default function CircuitBackground() {
         }}
       >
         {/* SVG-scaled container for data packets */}
-        <svg
+        <motion.svg
           viewBox="0 0 1920 4000"
           preserveAspectRatio="xMidYMin slice"
           className="w-full h-full"
@@ -306,7 +306,7 @@ export default function CircuitBackground() {
             <path id="packet-path-path5" d={CIRCUIT_PATHS.path5} />
             <path id="packet-path-path6" d={CIRCUIT_PATHS.path6} />
           </defs>
-        </svg>
+        </motion.svg>
       </div>
     </div>
   );

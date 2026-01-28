@@ -86,6 +86,10 @@ binaryPets/
 - [T-370] setInterval-based animation (~20ms per char at 50 chars/sec) is simpler and smoother than requestAnimationFrame for character reveal
 - [T-370] Cursor blink uses CSS animation with `step-end` timing function for abrupt on/off transition (not smooth fade)
 - [T-370] TypewriterCodeBlock export allows drop-in replacement of static CodeBlock in CaseStudy component
+- [T-380] TechnicalShowcase component encapsulates section header, two case studies, and bottom CTA in one exportable module
+- [T-380] CaseStudy `useTypewriter` prop (default true) switches between static CodeBlock and animated TypewriterCode
+- [T-380] Mermaid diagrams render "Loading diagram..." on SSR, then hydrate client-side - this is expected behavior
+- [T-380] MotionValue types from useTransform/useSpring require motion.* elements (e.g., motion.svg) not regular HTML/SVG
 
 ## AnimateOnScroll Component API
 ```

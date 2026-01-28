@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Highlight, themes } from "prism-react-renderer";
 import DecodeText from "./DecodeText";
 import AnimateOnScroll from "./AnimateOnScroll";
+import TypewriterCode from "./TypewriterCode";
 
 // Mermaid is loaded dynamically to avoid SSR issues
 let mermaidInstance: typeof import("mermaid").default | null = null;
@@ -246,6 +247,8 @@ interface CaseStudyProps {
   };
   /** Initial state for sections - all open, all closed, or specific */
   initialOpenSections?: ("problem" | "architecture" | "solution")[];
+  /** Use typewriter effect for code blocks (default: true) */
+  useTypewriter?: boolean;
 }
 
 export default function CaseStudy({
@@ -255,6 +258,7 @@ export default function CaseStudy({
   architecture,
   solution,
   initialOpenSections = ["problem", "architecture", "solution"],
+  useTypewriter = true,
 }: CaseStudyProps) {
   const [openSections, setOpenSections] = useState<Set<string>>(
     new Set(initialOpenSections)
@@ -334,14 +338,25 @@ export default function CaseStudy({
               {solution.description}
             </div>
           )}
-          {solution.codeBlocks?.map((block, index) => (
-            <CodeBlock
-              key={index}
-              code={block.code}
-              language={block.language}
-              filename={block.filename}
-            />
-          ))}
+          {solution.codeBlocks?.map((block, index) =>
+            useTypewriter ? (
+              <TypewriterCode
+                key={index}
+                code={block.code}
+                language={block.language}
+                filename={block.filename}
+                speed={60}
+                startDelay={500}
+              />
+            ) : (
+              <CodeBlock
+                key={index}
+                code={block.code}
+                language={block.language}
+                filename={block.filename}
+              />
+            )
+          )}
         </div>
       </CaseStudySection>
     </div>
