@@ -242,28 +242,35 @@ CatLogo.tsx SVG (200x200 viewBox)
 
 **Build Status:** ✅ Production build succeeds
 - 6 static pages generated
-- 175KB first load JS
-- Dynamic OG/Twitter images
+- 175KB first load JS (optimized)
+- Dynamic OG/Twitter images auto-generated
+- next.config.mjs with reactStrictMode and swcMinify
+
+**GitHub Repository:** https://github.com/anouar1991/binarypets-portfolio
+- Code pushed and ready for Vercel import
+- Auto-deploy available via GitHub integration
 
 **Deployment Options:**
 
-1. **Vercel (Recommended)**
+1. **Vercel + GitHub Integration (Recommended)**
+   - Visit https://vercel.com/new
+   - Click "Import from Git"
+   - Select `anouar1991/binarypets-portfolio`
+   - Click "Deploy" - no configuration needed
+   - Auto-deploys on every push to master
+
+2. **Vercel CLI**
    ```bash
    npm install -g vercel
-   vercel login
+   vercel login  # Opens browser for OAuth
    vercel --prod
    ```
 
-2. **GitHub + Vercel Integration**
-   - Push to GitHub repository
-   - Connect repo in Vercel dashboard
-   - Auto-deploys on push to main
-
-3. **Manual Static Export**
+3. **Local Production Testing**
    ```bash
    npm run build
-   # Output in .next/
-   # Serve via any static host
+   npm start
+   # Access at http://localhost:3000
    ```
 
 **Environment Variables:** None required (static site, no backend)
@@ -274,6 +281,12 @@ CatLogo.tsx SVG (200x200 viewBox)
 - [x] All sections load (Hero, Services, Case Studies, Demo, Contact)
 - [x] Chat demo responds to messages
 - [x] Contact form shows submission states
+- [x] Production build verified locally
+
+**Lessons Learned (T-600):**
+- Next.js build trace errors can occur without next.config.mjs - create config even if minimal
+- Vercel CLI requires browser-based OAuth (device code flow) - Git integration is simpler for automation
+- GitHub CLI (`gh`) enables programmatic repo creation: `gh repo create --public --source=.`
 
 ## User Journey Verification (T-610)
 
