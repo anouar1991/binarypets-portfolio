@@ -236,3 +236,40 @@ CatLogo.tsx SVG (200x200 viewBox)
 ```
 **Eye tracking (T-220):** Animate `#left-eye-pupil` and `#right-eye-pupil` positions within socket bounds.
 **Blink (T-230):** Animate `#left-eyelid` and `#right-eyelid` scaleY (0→1→0) when mouse idle for 3+ seconds.
+
+## Deployment (T-600)
+
+**Build Status:** ✅ Production build succeeds
+- 6 static pages generated
+- 175KB first load JS
+- Dynamic OG/Twitter images
+
+**Deployment Options:**
+
+1. **Vercel (Recommended)**
+   ```bash
+   npm install -g vercel
+   vercel login
+   vercel --prod
+   ```
+
+2. **GitHub + Vercel Integration**
+   - Push to GitHub repository
+   - Connect repo in Vercel dashboard
+   - Auto-deploys on push to main
+
+3. **Manual Static Export**
+   ```bash
+   npm run build
+   # Output in .next/
+   # Serve via any static host
+   ```
+
+**Environment Variables:** None required (static site, no backend)
+
+**Post-Deployment Checklist:**
+- [ ] HTTPS enabled (automatic on Vercel)
+- [ ] OG images generate correctly (`/opengraph-image`)
+- [ ] All sections load (Hero, Services, Case Studies, Demo, Contact)
+- [ ] Chat demo responds to messages
+- [ ] Contact form shows submission states
