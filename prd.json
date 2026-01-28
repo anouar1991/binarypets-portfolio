@@ -136,7 +136,7 @@
       "name": "Eyes follow cursor: cat mascot watches user",
       "intent": "Core 'wow' feature that humanizes the AI brand",
       "description": "Integrate mouse tracking with cat logo to make eyes follow cursor position using Framer Motion spring animations.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-200",
         "T-210"
@@ -873,7 +873,7 @@
   "ralph": {
     "currentTaskId": null,
     "recommendedNextStepId": "T-220",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200"],
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }

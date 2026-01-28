@@ -42,6 +42,11 @@ binaryPets/
 - [T-200] Eye structure: socket (ellipse) → pupil (circle) → highlight (small circle) for realistic appearance
 - [T-200] Circuit accent on forehead (dots and lines) reinforces the "Binary" tech aesthetic
 - [T-200] Drop-shadow glow effect on SVG: `drop-shadow-[0_0_30px_rgba(0,212,255,0.3)]` for electric cyan aura
+- [T-220] Eye tracking uses `useSpring` from Framer Motion for organic movement - spring config: stiffness: 150, damping: 15, mass: 0.5
+- [T-220] Calculate pupil offset using atan2 for angle + intensity based on distance (closer = less movement, far = max offset)
+- [T-220] Constrain pupils with maxPupilOffset constant (6px) - keeps eyes looking natural within socket bounds
+- [T-220] Track SVG element position via getBoundingClientRect() in useEffect with resize/scroll listeners
+- [T-220] Use translateX/translateY on motion.circle style prop for smooth SVG animations (not cx/cy attributes)
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)

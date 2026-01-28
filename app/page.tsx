@@ -1,4 +1,4 @@
-import CatLogo from "@/components/CatLogo";
+import CatLogoAnimated from "@/components/CatLogoAnimated";
 
 export default function Home() {
   return (
@@ -6,9 +6,9 @@ export default function Home() {
       {/* Hero Section */}
       <section id="hero" className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center max-w-4xl mx-auto">
-          {/* Cat Mascot - prominently positioned */}
+          {/* Cat Mascot with eye tracking animation */}
           <div className="mb-8 flex justify-center">
-            <CatLogo size={180} className="drop-shadow-[0_0_30px_rgba(0,212,255,0.3)]" />
+            <CatLogoAnimated size={180} className="drop-shadow-[0_0_30px_rgba(0,212,255,0.3)]" />
           </div>
 
           <h1 className="text-4xl md:text-6xl font-mono font-bold text-electric-cyan mb-6">
