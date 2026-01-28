@@ -872,7 +872,7 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-220",
+    "recommendedNextStepId": "T-230",
     "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
