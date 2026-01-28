@@ -163,6 +163,7 @@ export default function CatLogoAnimated({
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-label="BinaryPets cat mascot with animated eyes"
+      style={{ willChange: 'transform' }}
     >
       {/* Ears Group */}
       <g id="ears">
@@ -270,7 +271,7 @@ export default function CatLogoAnimated({
           ry={EYE_CONFIG.left.socketRy}
           className="fill-white"
         />
-        {/* Animated Pupil */}
+        {/* Animated Pupil - GPU accelerated with will-change */}
         <motion.circle
           id="left-eye-pupil"
           cx={EYE_CONFIG.left.cx}
@@ -280,9 +281,10 @@ export default function CatLogoAnimated({
           style={{
             translateX: leftPupilX,
             translateY: leftPupilY,
+            willChange: 'transform',
           }}
         />
-        {/* Eye highlight follows pupil */}
+        {/* Eye highlight follows pupil - shares transform with pupil */}
         <motion.circle
           id="left-eye-highlight"
           cx={EYE_CONFIG.left.cx + 4}
@@ -292,6 +294,7 @@ export default function CatLogoAnimated({
           style={{
             translateX: leftPupilX,
             translateY: leftPupilY,
+            // Shares GPU layer with parent SVG, no separate will-change needed
           }}
         />
         {/* Eyelid - animates closed during blink */}
@@ -324,7 +327,7 @@ export default function CatLogoAnimated({
           ry={EYE_CONFIG.right.socketRy}
           className="fill-white"
         />
-        {/* Animated Pupil */}
+        {/* Animated Pupil - GPU accelerated with will-change */}
         <motion.circle
           id="right-eye-pupil"
           cx={EYE_CONFIG.right.cx}
@@ -334,9 +337,10 @@ export default function CatLogoAnimated({
           style={{
             translateX: rightPupilX,
             translateY: rightPupilY,
+            willChange: 'transform',
           }}
         />
-        {/* Eye highlight follows pupil */}
+        {/* Eye highlight follows pupil - shares transform with pupil */}
         <motion.circle
           id="right-eye-highlight"
           cx={EYE_CONFIG.right.cx + 4}
@@ -346,6 +350,7 @@ export default function CatLogoAnimated({
           style={{
             translateX: rightPupilX,
             translateY: rightPupilY,
+            // Shares GPU layer with parent SVG, no separate will-change needed
           }}
         />
         {/* Eyelid - animates closed during blink */}

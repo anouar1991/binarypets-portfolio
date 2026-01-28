@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 
 /**
  * CircuitBackground - An SVG background layer with circuit lines that draw themselves
@@ -66,6 +66,16 @@ const PACKET_CONFIGS: PacketConfig[] = [
 export default function CircuitBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Detect mobile/low-power devices to reduce animation complexity
+  const [isLowPowerDevice, setIsLowPowerDevice] = useState(false);
+
+  useEffect(() => {
+    // Check for mobile or low-power device
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setIsLowPowerDevice(isMobile || prefersReducedMotion);
+  }, []);
+
   // Track overall page scroll progress (0 at top, 1 at bottom)
   const { scrollYProgress } = useScroll();
 
@@ -93,6 +103,12 @@ export default function CircuitBackground() {
       ref={containerRef}
       className="fixed inset-0 w-full h-full pointer-events-none z-0"
       aria-hidden="true"
+      style={{
+        // GPU acceleration hint for the fixed background layer
+        willChange: 'opacity',
+        // Promote to own compositing layer
+        transform: 'translateZ(0)',
+      }}
     >
       <motion.svg
         viewBox="0 0 1920 4000"
@@ -103,11 +119,20 @@ export default function CircuitBackground() {
       >
         {/* Circuit nodes (connection points) */}
         <defs>
-          {/* Glow filter for Electric Cyan effect */}
+          {/* Glow filter for Electric Cyan effect - reduced blur on mobile for performance */}
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+            <feGaussianBlur stdDeviation={isLowPowerDevice ? "1.5" : "2.5"} result="coloredBlur" />
             <feMerge>
               <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          {/* Simple glow for data packets - less expensive than the path glow */}
+          <filter id="packetGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation={isLowPowerDevice ? "1" : "2"} result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
@@ -127,7 +152,7 @@ export default function CircuitBackground() {
           strokeWidth="2"
           strokeLinecap="round"
           fill="none"
-          filter="url(#glow)"
+          filter={isLowPowerDevice ? undefined : "url(#glow)"}
           style={{
             pathLength: path1Length,
             opacity: 0.6,
@@ -141,7 +166,7 @@ export default function CircuitBackground() {
           strokeWidth="2"
           strokeLinecap="round"
           fill="none"
-          filter="url(#glow)"
+          filter={isLowPowerDevice ? undefined : "url(#glow)"}
           style={{
             pathLength: path2Length,
             opacity: 0.5,
@@ -155,7 +180,7 @@ export default function CircuitBackground() {
           strokeWidth="1.5"
           strokeLinecap="round"
           fill="none"
-          filter="url(#glow)"
+          filter={isLowPowerDevice ? undefined : "url(#glow)"}
           style={{
             pathLength: path3Length,
             opacity: 0.5,
@@ -169,7 +194,7 @@ export default function CircuitBackground() {
           strokeWidth="1.5"
           strokeLinecap="round"
           fill="none"
-          filter="url(#glow)"
+          filter={isLowPowerDevice ? undefined : "url(#glow)"}
           style={{
             pathLength: path4Length,
             opacity: 0.4,
@@ -183,7 +208,7 @@ export default function CircuitBackground() {
           strokeWidth="2"
           strokeLinecap="round"
           fill="none"
-          filter="url(#glow)"
+          filter={isLowPowerDevice ? undefined : "url(#glow)"}
           style={{
             pathLength: path5Length,
             opacity: 0.5,
@@ -197,7 +222,7 @@ export default function CircuitBackground() {
           strokeWidth="1.5"
           strokeLinecap="round"
           fill="none"
-          filter="url(#glow)"
+          filter={isLowPowerDevice ? undefined : "url(#glow)"}
           style={{
             pathLength: path6Length,
             opacity: 0.4,
@@ -273,13 +298,16 @@ export default function CircuitBackground() {
           style={{ opacity }}
         >
           {/* Render data packets as SVG circles with animated offset along paths */}
-          {PACKET_CONFIGS.map((config, index) => (
+          {/* On low-power devices, show fewer packets (every other one) for performance */}
+          {PACKET_CONFIGS
+            .filter((_, index) => !isLowPowerDevice || index % 2 === 0)
+            .map((config, index) => (
             <g key={index}>
-              {/* Define the motion path for this packet */}
+              {/* Define the motion path for this packet - use lighter filter */}
               <circle
-                r={config.size}
+                r={isLowPowerDevice ? config.size * 0.8 : config.size}
                 fill="#00d4ff"
-                filter="url(#glow)"
+                filter={isLowPowerDevice ? undefined : "url(#packetGlow)"}
                 style={{
                   opacity: config.opacity,
                 }}

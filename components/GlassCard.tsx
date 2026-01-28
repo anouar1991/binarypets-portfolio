@@ -118,6 +118,8 @@ export default function GlassCard({
         WebkitBackdropFilter: `blur(${blurPx}px)`,
         perspective: 1000,
         transformStyle: "preserve-3d",
+        // GPU acceleration hint for 3D transforms - only on hover devices
+        willChange: supportsHover ? 'transform' : 'auto',
         // Only apply tilt rotation on devices that support hover (non-touch)
         ...(supportsHover ? { rotateX, rotateY } : {}),
       }}
