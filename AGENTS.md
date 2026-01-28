@@ -81,6 +81,11 @@ binaryPets/
 - [T-360] prism-react-renderer v2 provides React-friendly syntax highlighting - themes.nightOwl matches the dark space aesthetic
 - [T-360] Mermaid theme variables customize diagram colors: primaryColor, lineColor, mainBkg, nodeBorder for consistent branding
 - [T-360] CodeBlock component shows filename header and line numbers for code credibility
+- [T-370] TypewriterCode uses `useInView` from framer-motion to detect viewport entry - animation only starts when visible
+- [T-370] Progressive syntax highlighting achieved by passing `visibleCode` (trimmedCode.slice(0, visibleChars)) to Prism
+- [T-370] setInterval-based animation (~20ms per char at 50 chars/sec) is simpler and smoother than requestAnimationFrame for character reveal
+- [T-370] Cursor blink uses CSS animation with `step-end` timing function for abrupt on/off transition (not smooth fade)
+- [T-370] TypewriterCodeBlock export allows drop-in replacement of static CodeBlock in CaseStudy component
 
 ## AnimateOnScroll Component API
 ```

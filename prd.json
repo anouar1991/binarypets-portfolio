@@ -416,7 +416,7 @@
       "name": "Code typewriter effect works: code types itself on scroll",
       "intent": "Engaging way to reveal technical implementation details",
       "description": "Create code block component that types out code character by character as user scrolls into view.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-360"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-370",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360"],
+    "recommendedNextStepId": "T-380",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
