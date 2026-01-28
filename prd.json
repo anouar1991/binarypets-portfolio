@@ -551,7 +551,7 @@
       "name": "Play with a Pet demo complete: interactive chatbot section",
       "intent": "Let users experience AI agent interaction directly",
       "description": "Complete 'Play with a Pet' section with embedded chatbot demo trained on portfolio content.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-420",
         "T-320"
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-430",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370", "T-380", "T-400", "T-410", "T-420"],
+    "recommendedNextStepId": "T-440",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370", "T-380", "T-400", "T-410", "T-420", "T-430"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }

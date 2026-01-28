@@ -102,6 +102,10 @@ binaryPets/
 - [T-420] Artificial delay (800-1500ms random) in getMockResponse creates realistic "thinking" feel - simulates actual API latency
 - [T-420] SUGGESTED_QUESTIONS export enables UI integration - display clickable chips that trigger mock responses
 - [T-420] Fallback response guides users toward valid topics rather than "I don't understand" - improves demo experience
+- [T-430] PlayWithPet section composes multiple components: GlassCard container, ChatUI for messages, useChat hook, and SUGGESTED_QUESTIONS buttons
+- [T-430] GlassCard with reduced maxTilt (5 degrees) works well for interactive content - full tilt (15) can be disorienting for chat interfaces
+- [T-430] Suggested question buttons that call sendMessage() directly provide guided interaction for first-time visitors
+- [T-430] Section-to-section CTAs ("Talk to a Human →" → #contact) maintain user flow through the portfolio journey
 
 ## AnimateOnScroll Component API
 ```

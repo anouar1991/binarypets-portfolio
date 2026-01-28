@@ -1,6 +1,7 @@
 import CatLogoAnimated from "@/components/CatLogoAnimated";
 import AgentCards from "@/components/AgentCards";
 import TechnicalShowcase from "@/components/TechnicalShowcase";
+import PlayWithPet from "@/components/PlayWithPet";
 
 export default function Home() {
   return (
@@ -57,16 +58,9 @@ export default function Home() {
         <TechnicalShowcase />
       </section>
 
-      {/* Demo Section */}
-      <section id="demo" className="min-h-screen flex items-center justify-center px-4 bg-space-blue-50">
-        <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-mono font-bold text-electric-cyan mb-6">
-            Play with a Pet
-          </h2>
-          <p className="text-gray-300 font-sans">
-            Try our interactive demo and see what our agents can do.
-          </p>
-        </div>
+      {/* Demo Section - Play with a Pet */}
+      <section id="demo" className="py-20 px-4 bg-space-blue-50">
+        <PlayWithPet />
       </section>
 
       {/* Contact Section */}
