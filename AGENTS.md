@@ -94,6 +94,10 @@ binaryPets/
 - [T-400] Auto-scroll achieved via messagesEndRef.scrollIntoView({ behavior: "smooth" }) triggered in useEffect on [messages, isLoading]
 - [T-400] Message alignment: user messages use `flex-row-reverse` for right-alignment, assistant messages use default flex for left
 - [T-400] Loading indicator uses three animated dots with staggered animation delays for organic "typing" appearance
+- [T-410] useChat hook pattern: separate UI state management from presentation - ChatUI takes messages/isLoading as props
+- [T-410] Hook returns addMessage, sendMessage, setLoading, clearMessages, addAssistantResponse for full conversation control
+- [T-410] Unique message IDs generated via timestamp + random suffix: `msg-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+- [T-410] onRequestResponse callback pattern allows async response handling with automatic loading state management
 
 ## AnimateOnScroll Component API
 ```
