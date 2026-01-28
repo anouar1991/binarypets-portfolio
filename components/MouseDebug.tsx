@@ -5,12 +5,18 @@ import { useMousePosition } from '@/hooks/useMousePosition';
 /**
  * Debug component to visualize mouse position and idle state tracking.
  * Used for validation of T-210 and T-230 tasks.
+ * Only renders in development mode.
  */
 export function MouseDebug() {
   const { x, y, isIdle } = useMousePosition({ idleTimeoutMs: 3000 });
 
+  // Only show debug overlay in development
+  if (process.env.NODE_ENV !== 'development') {
+    return null;
+  }
+
   return (
-    <div className="fixed bottom-4 right-4 bg-space-blue/90 backdrop-blur-sm border border-electric-cyan/30 rounded-lg p-4 font-mono text-sm z-50">
+    <div className="fixed bottom-4 right-4 bg-space-blue/90 backdrop-blur-sm border border-electric-cyan/30 rounded-lg p-4 font-mono text-sm z-50 hidden md:block">
       <div className="text-electric-cyan mb-2">Mouse Position</div>
       <div className="grid grid-cols-2 gap-2 text-gray-300">
         <span className="text-coral">X:</span>

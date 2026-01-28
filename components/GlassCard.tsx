@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ReactNode, useRef } from "react";
+import { ReactNode, useRef, useEffect, useState } from "react";
 
 interface GlassCardProps {
   /** Content to display inside the card */
@@ -45,6 +45,20 @@ export default function GlassCard({
 }: GlassCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
+  // Detect if device supports hover (non-touch device)
+  const [supportsHover, setSupportsHover] = useState(true);
+
+  useEffect(() => {
+    // Check if the device supports hover using media query
+    const hoverQuery = window.matchMedia('(hover: hover)');
+    setSupportsHover(hoverQuery.matches);
+
+    // Listen for changes (e.g., if user connects a mouse to tablet)
+    const handleChange = (e: MediaQueryListEvent) => setSupportsHover(e.matches);
+    hoverQuery.addEventListener('change', handleChange);
+    return () => hoverQuery.removeEventListener('change', handleChange);
+  }, []);
+
   // Motion values for smooth cursor tracking
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -66,9 +80,11 @@ export default function GlassCard({
   /**
    * Handle mouse movement over the card.
    * Calculates relative position (-0.5 to 0.5) from card center.
+   * Only applies tilt on devices that support hover (non-touch).
    */
   function handleMouseMove(event: React.MouseEvent<HTMLDivElement>) {
-    if (!cardRef.current) return;
+    // Skip tilt effect on touch devices
+    if (!supportsHover || !cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
@@ -86,6 +102,8 @@ export default function GlassCard({
    * Reset card rotation when mouse leaves.
    */
   function handleMouseLeave() {
+    // Skip if tilt was never applied
+    if (!supportsHover) return;
     mouseX.set(0);
     mouseY.set(0);
   }
@@ -100,12 +118,14 @@ export default function GlassCard({
         WebkitBackdropFilter: `blur(${blurPx}px)`,
         perspective: 1000,
         transformStyle: "preserve-3d",
-        rotateX,
-        rotateY,
+        // Only apply tilt rotation on devices that support hover (non-touch)
+        ...(supportsHover ? { rotateX, rotateY } : {}),
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      whileHover={{ scale: 1.02 }}
+      // Scale on hover for desktop, subtle tap feedback for touch devices
+      whileHover={supportsHover ? { scale: 1.02 } : undefined}
+      whileTap={!supportsHover ? { scale: 0.98 } : undefined}
       transition={{ scale: { duration: 0.2 } }}
     >
       {/* Gloss/shine overlay that follows cursor */}

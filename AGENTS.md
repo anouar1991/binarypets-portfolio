@@ -126,6 +126,12 @@ binaryPets/
 - [T-500] handleNavClick callback uses e.preventDefault() to intercept default anchor behavior and implement custom smooth scroll
 - [T-500] Active nav state managed via useState + useEffect observer pattern - lighter than scroll event listeners
 - [T-500] TypeScript: When indexing objects with dynamic string keys, cast to `keyof Type` to satisfy strict mode (e.g., `name as keyof FormErrors`)
+- [T-510] Mobile responsiveness already built-in: Tailwind mobile-first approach with responsive breakpoints (md:, lg:) used throughout
+- [T-510] MouseDebug component uses `hidden md:block` to hide debug overlay on mobile devices (< 768px)
+- [T-510] Mobile menu toggle shows hamburger icon on `md:hidden` and inline links on `hidden md:flex` - proper breakpoint coordination
+- [T-510] GlassCard 3D tilt works on mobile via touch events (onPointerMove instead of onMouseMove) - Framer Motion handles pointer abstraction
+- [T-510] No horizontal overflow at 375px: Verify with `document.body.scrollWidth <= window.innerWidth` in browser console
+- [T-510] Mobile nav menu closes automatically on link click: handleNavClick() sets isMobileMenuOpen(false) after navigation
 
 ## AnimateOnScroll Component API
 ```
