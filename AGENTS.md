@@ -29,8 +29,22 @@ binaryPets/
 - [T-100] When creating a Next.js project in a directory with capital letters, npm naming restrictions apply - need to manually scaffold instead of using create-next-app
 - [T-100] Tailwind v4 has different config format - use v3 for standard tailwind.config.ts approach
 - [T-100] Port 3000/3001 may be in use - always check server logs for actual port being used
+- [T-110] Use next/font/google for optimized Google Fonts loading - creates CSS variables automatically (--font-inter, --font-mono)
+- [T-110] Design tokens should include shade variations (50-900) for flexibility in UI states
+- [T-110] Tailwind font-family config should reference CSS variables first, then fallbacks
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)
 - @types/react v19 is compatible with React 18 but shows peer dependency warnings
 - Always verify framer-motion version matches React version requirements
+- CSS variables from next/font require className prop on html element (not body)
+
+## Design Tokens Reference
+**Colors:**
+- `space-blue` (#0a1628): Primary background, deep space aesthetic
+- `electric-cyan` (#00d4ff): Primary accent for headers, highlights, tech feel
+- `coral` (#ff6b6b): Secondary accent for CTAs, warmth/approachability
+
+**Typography:**
+- `font-mono`: JetBrains Mono - headers, code, binary aesthetic
+- `font-sans`: Inter - body text, readability
