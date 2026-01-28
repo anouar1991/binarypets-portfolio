@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Layout from "@/components/Layout";
 import MouseDebug from "@/components/MouseDebug";
+import CircuitBackground from "@/components/CircuitBackground";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-space-blue text-white font-sans">
+        <CircuitBackground />
         <Layout>{children}</Layout>
         <MouseDebug />
       </body>

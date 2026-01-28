@@ -66,6 +66,12 @@ binaryPets/
 - [T-310] StaggerContainer + StaggerItem pattern uses `staggerChildren` for coordinated animations without manual delay calculations
 - [T-310] AnimateOnScroll component accepts `variant` prop for presets: fadeUp, fadeDown, fadeLeft, fadeRight, fadeIn, scaleUp
 - [T-310] `viewport={{ once: true, amount: 0.1 }}` triggers animation only once when 10% of element is visible
+- [T-340] CircuitBackground uses Framer Motion's `useScroll()` + `useTransform()` to map scroll position (0-1) to SVG pathLength
+- [T-340] `useSpring` wrapper on scrollYProgress adds smooth easing (stiffness: 100, damping: 30) preventing jittery scroll-tied animations
+- [T-340] SVG Q (quadratic bezier) curves create 90° rounded corners for circuit/PCB aesthetic: `Q x1 y1 x2 y2`
+- [T-340] Fixed positioning with `pointer-events: none` ensures circuit SVG sits behind content without blocking interactions
+- [T-340] Staggered pathLength ranges (e.g., [0, 0.4], [0.1, 0.5]) create sequential drawing effects as user scrolls
+- [T-340] SVG glow effect via filter: `feGaussianBlur` + `feMerge` creates the electric cyan neon appearance
 
 ## AnimateOnScroll Component API
 ```
