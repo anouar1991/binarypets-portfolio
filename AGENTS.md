@@ -132,6 +132,10 @@ binaryPets/
 - [T-510] GlassCard 3D tilt works on mobile via touch events (onPointerMove instead of onMouseMove) - Framer Motion handles pointer abstraction
 - [T-510] No horizontal overflow at 375px: Verify with `document.body.scrollWidth <= window.innerWidth` in browser console
 - [T-510] Mobile nav menu closes automatically on link click: handleNavClick() sets isMobileMenuOpen(false) after navigation
+- [T-510] Touch device detection via `(hover: hover)` media query allows conditionally disabling tilt effects on touch screens
+- [T-510] GlassCard uses `whileTap` for touch feedback when `supportsHover` is false - provides alternative interaction pattern
+- [T-510] Code blocks use responsive text: `text-xs md:text-sm` ensures readability without horizontal scroll on mobile
+- [T-510] ResponsiveCatLogo wrapper dynamically adjusts mascot size (140px mobile, 200px desktop) based on viewport width
 
 ## AnimateOnScroll Component API
 ```
