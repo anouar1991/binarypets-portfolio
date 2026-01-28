@@ -32,6 +32,9 @@ binaryPets/
 - [T-110] Use next/font/google for optimized Google Fonts loading - creates CSS variables automatically (--font-inter, --font-mono)
 - [T-110] Design tokens should include shade variations (50-900) for flexibility in UI states
 - [T-110] Tailwind font-family config should reference CSS variables first, then fallbacks
+- [T-120] Layout component uses "use client" because useState is needed for mobile menu toggle
+- [T-120] Fixed header requires `pt-16` on main content to prevent content hiding behind the fixed navbar
+- [T-120] Mobile menu toggling uses conditional SVG paths (hamburger vs X icon) rather than separate components
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)
@@ -48,3 +51,17 @@ binaryPets/
 **Typography:**
 - `font-mono`: JetBrains Mono - headers, code, binary aesthetic
 - `font-sans`: Inter - body text, readability
+
+## Layout Structure
+**Header (fixed):**
+- Fixed position with backdrop blur for scroll visibility
+- Desktop: inline navigation links
+- Mobile (<md): hamburger menu with expandable nav
+
+**Main Content:**
+- Flexible container with pt-16 offset for fixed header
+- Section IDs: #hero, #services, #case-studies, #demo, #contact
+
+**Footer:**
+- bg-space-blue-200 for subtle differentiation
+- Three-column layout: logo | nav links | copyright

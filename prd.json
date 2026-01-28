@@ -56,7 +56,7 @@
       "name": "Layout shell exists: header, main, footer structure",
       "intent": "Page structure needed before adding content sections",
       "description": "Create root layout with navigation header, main content area, and footer. Mobile-responsive structure.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-110"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-120",
-    "history": ["T-100", "T-110"],
+    "recommendedNextStepId": "T-210",
+    "history": ["T-100", "T-110", "T-120"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
