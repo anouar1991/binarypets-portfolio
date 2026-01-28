@@ -35,12 +35,16 @@ binaryPets/
 - [T-120] Layout component uses "use client" because useState is needed for mobile menu toggle
 - [T-120] Fixed header requires `pt-16` on main content to prevent content hiding behind the fixed navbar
 - [T-120] Mobile menu toggling uses conditional SVG paths (hamburger vs X icon) rather than separate components
+- [T-210] Use requestAnimationFrame with throttling for mouse tracking - ensures 60fps without excessive re-renders
+- [T-210] Passive event listeners (`{ passive: true }`) improve scroll performance when event handler doesn't call preventDefault()
+- [T-210] Store latest position in ref to avoid stale closures in event handlers; update state via RAF for visual sync
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)
 - @types/react v19 is compatible with React 18 but shows peer dependency warnings
 - Always verify framer-motion version matches React version requirements
 - CSS variables from next/font require className prop on html element (not body)
+- Hooks with 'use client' directive are needed in Next.js App Router for browser-only APIs (window, document)
 
 ## Design Tokens Reference
 **Colors:**

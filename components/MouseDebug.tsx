@@ -1,0 +1,31 @@
+'use client';
+
+import { useMousePosition } from '@/hooks/useMousePosition';
+
+/**
+ * Debug component to visualize mouse position tracking.
+ * Used for validation of T-210 task.
+ */
+export function MouseDebug() {
+  const { x, y } = useMousePosition();
+
+  return (
+    <div className="fixed bottom-4 right-4 bg-space-blue/90 backdrop-blur-sm border border-electric-cyan/30 rounded-lg p-4 font-mono text-sm z-50">
+      <div className="text-electric-cyan mb-2">Mouse Position</div>
+      <div className="grid grid-cols-2 gap-2 text-gray-300">
+        <span className="text-coral">X:</span>
+        <span>{x.toFixed(0)}</span>
+        <span className="text-coral">Y:</span>
+        <span>{y.toFixed(0)}</span>
+      </div>
+      <div
+        className="mt-3 w-3 h-3 bg-electric-cyan rounded-full transition-transform duration-75"
+        style={{
+          transform: `translate(${(x % 100) - 50}px, ${(y % 100) - 50}px)`,
+        }}
+      />
+    </div>
+  );
+}
+
+export default MouseDebug;
