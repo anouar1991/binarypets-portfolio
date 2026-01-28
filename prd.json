@@ -1,0 +1,879 @@
+{
+  "name": "BinaryPets Portfolio",
+  "description": "Corporate portfolio and AI agent showcase website for BinaryPets - a premium AI boutique demonstrating technical mastery with approachable brand identity",
+  "goal": "User can browse a stunning, interactive portfolio website that showcases BinaryPets AI agent services with living animations, interactive demo chatbot, and compelling case studies",
+  "tasks": [
+    {
+      "id": "T-100",
+      "name": "Next.js project scaffolded: app runs on localhost",
+      "intent": "Foundation must exist before any features can be built",
+      "description": "Create Next.js 14 project with TypeScript, Tailwind CSS, and Framer Motion. Verify dev server starts and renders a basic page.",
+      "pass": false,
+      "dependencies": [],
+      "complexity": 1,
+      "requires": [],
+      "guarantees": [
+        "npm run dev starts server on localhost:3000",
+        "Basic page renders without errors"
+      ],
+      "validation": "curl -s http://localhost:3000 | grep -q 'BinaryPets' && echo '✓ Next.js app running'",
+      "testLevel": "unit",
+      "actions": [
+        "Run npx create-next-app@latest with TypeScript and Tailwind",
+        "Install framer-motion package",
+        "Create minimal app/page.tsx with BinaryPets title",
+        "Start dev server and verify rendering"
+      ]
+    },
+    {
+      "id": "T-110",
+      "name": "Design tokens configured: color palette and typography applied",
+      "intent": "Visual identity must be established before building UI components",
+      "description": "Configure Tailwind with BinaryPets color palette (Deep Space Blue, Electric Cyan, Soft Coral) and typography (monospace headers, sans-serif body).",
+      "pass": false,
+      "dependencies": [
+        "T-100"
+      ],
+      "complexity": 1,
+      "requires": [
+        "Next.js app running"
+      ],
+      "guarantees": [
+        "Custom colors available in Tailwind classes",
+        "Typography classes render correctly"
+      ],
+      "validation": "Inspect page with bg-space-blue, text-electric-cyan, text-coral classes; verify colors render correctly",
+      "testLevel": "unit",
+      "actions": [
+        "Extend tailwind.config.ts with custom color palette",
+        "Configure font families (JetBrains Mono for headers, Inter for body)",
+        "Create test page showing all design tokens",
+        "Verify colors and fonts render correctly"
+      ]
+    },
+    {
+      "id": "T-120",
+      "name": "Layout shell exists: header, main, footer structure",
+      "intent": "Page structure needed before adding content sections",
+      "description": "Create root layout with navigation header, main content area, and footer. Mobile-responsive structure.",
+      "pass": false,
+      "dependencies": [
+        "T-110"
+      ],
+      "complexity": 1,
+      "requires": [
+        "Design tokens configured"
+      ],
+      "guarantees": [
+        "Layout renders on desktop and mobile",
+        "Navigation links are visible",
+        "Footer appears at bottom"
+      ],
+      "validation": "View page at 1920px and 375px widths; verify header/main/footer structure visible at both sizes",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/Layout.tsx with header, main, footer",
+        "Add navigation links (Hero, Services, Case Studies, Demo, Contact)",
+        "Apply responsive classes for mobile/desktop",
+        "Integrate layout in app/layout.tsx"
+      ]
+    },
+    {
+      "id": "T-200",
+      "name": "Cat logo SVG displays: mascot visible in hero",
+      "intent": "The mascot is central to brand identity and animation features",
+      "description": "Create or integrate the BinaryPets cat logo as an SVG component with separate elements for eyes, ears, and body.",
+      "pass": false,
+      "dependencies": [
+        "T-120"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Layout shell exists"
+      ],
+      "guarantees": [
+        "Cat logo SVG renders in hero section",
+        "SVG elements are individually targetable (eyes, ears, body)"
+      ],
+      "validation": "View hero section; cat logo visible with distinct SVG groups for eyes",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/CatLogo.tsx as SVG component",
+        "Structure SVG with named groups: body, left-eye, right-eye, ears",
+        "Apply design token colors to SVG elements",
+        "Position logo prominently in hero section"
+      ]
+    },
+    {
+      "id": "T-210",
+      "name": "Mouse tracking hook works: cursor position captured",
+      "intent": "Eye-tracking animation requires real-time mouse position data",
+      "description": "Create useMousePosition hook that tracks cursor coordinates globally with debouncing for performance.",
+      "pass": false,
+      "dependencies": [
+        "T-100"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Next.js app running"
+      ],
+      "guarantees": [
+        "Hook returns {x, y} coordinates",
+        "Updates in real-time as mouse moves",
+        "No performance issues (60fps)"
+      ],
+      "validation": "Display mouse coordinates on screen; verify they update smoothly while moving cursor",
+      "testLevel": "unit",
+      "actions": [
+        "Create hooks/useMousePosition.ts",
+        "Add mousemove event listener on window",
+        "Return clientX, clientY coordinates",
+        "Add cleanup on unmount"
+      ]
+    },
+    {
+      "id": "T-220",
+      "name": "Eyes follow cursor: cat mascot watches user",
+      "intent": "Core 'wow' feature that humanizes the AI brand",
+      "description": "Integrate mouse tracking with cat logo to make eyes follow cursor position using Framer Motion spring animations.",
+      "pass": false,
+      "dependencies": [
+        "T-200",
+        "T-210"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Cat logo SVG displays",
+        "Mouse tracking hook works"
+      ],
+      "guarantees": [
+        "Cat eyes rotate toward cursor position",
+        "Animation is smooth (spring physics)",
+        "Eyes stay within socket bounds"
+      ],
+      "validation": "Move cursor around hero section; observe cat eyes smoothly tracking cursor position",
+      "testLevel": "combination",
+      "actions": [
+        "Calculate angle from eye center to cursor position",
+        "Apply Framer Motion animate with spring transition to pupils",
+        "Constrain pupil movement to stay within eye socket",
+        "Test smooth tracking at various cursor speeds"
+      ]
+    },
+    {
+      "id": "T-230",
+      "name": "Blink animation works: cat blinks when idle",
+      "intent": "Adds life to mascot when user isn't moving mouse",
+      "description": "Implement idle detection and blink animation that triggers when mouse hasn't moved for 3 seconds.",
+      "pass": false,
+      "dependencies": [
+        "T-220"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Eyes follow cursor works"
+      ],
+      "guarantees": [
+        "Cat blinks after 3 seconds of no mouse movement",
+        "Blink animation is natural (quick close, slower open)",
+        "Animation resets on mouse move"
+      ],
+      "validation": "Stop moving mouse for 3+ seconds; observe cat blinking; move mouse and confirm tracking resumes",
+      "testLevel": "combination",
+      "actions": [
+        "Add idle timer to useMousePosition hook",
+        "Create blink keyframe animation for eyelids",
+        "Trigger blink sequence when idle detected",
+        "Reset timer on any mouse movement"
+      ]
+    },
+    {
+      "id": "T-240",
+      "name": "Hero section complete: headline, CTA, and animated mascot",
+      "intent": "First impression section must be compelling and interactive",
+      "description": "Complete hero section with headline, sub-headline, CTA buttons, and the fully animated cat mascot.",
+      "pass": false,
+      "dependencies": [
+        "T-230"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Blink animation works"
+      ],
+      "guarantees": [
+        "Headline 'Deploy Your First Digital Companion' visible",
+        "Two CTA buttons visible",
+        "Cat mascot animates with eye tracking and blink"
+      ],
+      "validation": "View hero section; verify headline, sub-headline, two CTAs, and animated mascot all render correctly",
+      "testLevel": "integration",
+      "actions": [
+        "Add headline with monospace typography",
+        "Add sub-headline describing services",
+        "Create two CTA buttons with Electric Cyan and Coral colors",
+        "Position animated cat mascot prominently"
+      ]
+    },
+    {
+      "id": "T-300",
+      "name": "Binary decode effect works: text scrambles into words",
+      "intent": "Reinforces 'Binary' brand identity throughout the site",
+      "description": "Create reusable text component that animates from random binary characters to final text.",
+      "pass": false,
+      "dependencies": [
+        "T-110"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Design tokens configured"
+      ],
+      "guarantees": [
+        "Text starts as random 0s and 1s",
+        "Characters progressively resolve to final text",
+        "Animation completes in ~1 second"
+      ],
+      "validation": "View decode text component; observe binary scramble resolving to readable text",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/DecodeText.tsx",
+        "Implement character-by-character reveal with random binary placeholder",
+        "Add stagger delay for progressive decode effect",
+        "Accept text prop and trigger on mount or scroll into view"
+      ]
+    },
+    {
+      "id": "T-310",
+      "name": "Scroll-triggered animations work: elements animate on viewport entry",
+      "intent": "Creates engaging experience as user scrolls through content",
+      "description": "Implement Framer Motion viewport detection to trigger animations when elements scroll into view.",
+      "pass": false,
+      "dependencies": [
+        "T-100"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Next.js app running"
+      ],
+      "guarantees": [
+        "Elements animate when scrolling into viewport",
+        "Animation only triggers once",
+        "No layout shift during animation"
+      ],
+      "validation": "Scroll down page; observe elements fading/sliding in as they enter viewport",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/AnimateOnScroll.tsx wrapper",
+        "Use Framer Motion whileInView prop",
+        "Configure viewport once option",
+        "Add fade-up animation variant"
+      ]
+    },
+    {
+      "id": "T-320",
+      "name": "Glass card component works: 3D tilt with gloss effect",
+      "intent": "Premium card style for showcasing agent services",
+      "description": "Create glass-morphism card component with 3D tilt effect on hover using Framer Motion.",
+      "pass": false,
+      "dependencies": [
+        "T-110",
+        "T-210"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Design tokens configured",
+        "Mouse tracking hook works"
+      ],
+      "guarantees": [
+        "Card has glass-morphism background blur",
+        "Card tilts toward cursor on hover",
+        "Gloss reflection moves with tilt"
+      ],
+      "validation": "Hover over card; observe 3D tilt and gloss reflection responding to cursor position",
+      "testLevel": "combination",
+      "actions": [
+        "Create components/GlassCard.tsx",
+        "Apply backdrop-blur and semi-transparent background",
+        "Calculate tilt rotation from cursor position relative to card center",
+        "Add moving gradient overlay for gloss effect"
+      ]
+    },
+    {
+      "id": "T-330",
+      "name": "Agent species cards display: four agent types showcased",
+      "intent": "Core service offering must be clearly presented",
+      "description": "Create 'Meet the Pack' section with four glass cards representing agent types: Retrievers, Watchdogs, Couriers, Architects.",
+      "pass": false,
+      "dependencies": [
+        "T-320",
+        "T-300",
+        "T-310"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Glass card component works",
+        "Binary decode effect works",
+        "Scroll-triggered animations work"
+      ],
+      "guarantees": [
+        "Four agent cards visible in grid layout",
+        "Each card has icon, name, and description",
+        "Cards animate on scroll with decode text headers"
+      ],
+      "validation": "Scroll to 'Meet the Pack' section; observe four agent cards with tilt effects and decoded headers",
+      "testLevel": "integration",
+      "actions": [
+        "Create app/components/AgentCards.tsx section",
+        "Define four agent types with descriptions",
+        "Use GlassCard for each agent type",
+        "Apply AnimateOnScroll and DecodeText to section"
+      ]
+    },
+    {
+      "id": "T-340",
+      "name": "Circuit background SVG works: animated lines between sections",
+      "intent": "Visual continuity representing data flow between AI components",
+      "description": "Create SVG background with circuit lines that draw themselves as user scrolls, connecting sections.",
+      "pass": false,
+      "dependencies": [
+        "T-310"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Scroll-triggered animations work"
+      ],
+      "guarantees": [
+        "SVG paths draw themselves on scroll",
+        "Lines connect between page sections",
+        "Animation is performant (no jank)"
+      ],
+      "validation": "Scroll through page; observe circuit lines progressively drawing between sections",
+      "testLevel": "combination",
+      "actions": [
+        "Create components/CircuitBackground.tsx",
+        "Define SVG paths connecting section areas",
+        "Use Framer Motion pathLength animation tied to scroll",
+        "Position as fixed background layer"
+      ]
+    },
+    {
+      "id": "T-350",
+      "name": "Data packet animation works: dots travel along circuits",
+      "intent": "Brings circuit background to life with movement",
+      "description": "Animate small glowing dots that travel along the circuit paths, representing data flow.",
+      "pass": false,
+      "dependencies": [
+        "T-340"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Circuit background SVG works"
+      ],
+      "guarantees": [
+        "Glowing dots visible on circuit paths",
+        "Dots move along path direction",
+        "Multiple dots at different positions"
+      ],
+      "validation": "View circuit background; observe glowing dots traveling along circuit lines",
+      "testLevel": "combination",
+      "actions": [
+        "Create animated dot component using SVG offset-distance",
+        "Apply CSS animation along motion path",
+        "Add glow effect with Electric Cyan color",
+        "Spawn multiple dots with staggered timing"
+      ]
+    },
+    {
+      "id": "T-360",
+      "name": "Case study template works: problem/architecture/solution format",
+      "intent": "Technical credibility requires detailed case studies",
+      "description": "Create case study component with three sections: Problem, Architecture diagram, Solution with code snippets.",
+      "pass": false,
+      "dependencies": [
+        "T-310",
+        "T-300"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Scroll-triggered animations work",
+        "Binary decode effect works"
+      ],
+      "guarantees": [
+        "Three-section layout renders",
+        "Architecture section can display diagrams",
+        "Code snippets have syntax highlighting"
+      ],
+      "validation": "View case study template; verify Problem, Architecture, and Solution sections render with proper formatting",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/CaseStudy.tsx",
+        "Structure three collapsible/expandable sections",
+        "Integrate Mermaid.js for architecture diagrams",
+        "Add syntax-highlighted code blocks"
+      ]
+    },
+    {
+      "id": "T-370",
+      "name": "Code typewriter effect works: code types itself on scroll",
+      "intent": "Engaging way to reveal technical implementation details",
+      "description": "Create code block component that types out code character by character as user scrolls into view.",
+      "pass": false,
+      "dependencies": [
+        "T-360"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Case study template works"
+      ],
+      "guarantees": [
+        "Code appears character by character",
+        "Syntax highlighting applies as code appears",
+        "Typing speed is readable (~50 chars/second)"
+      ],
+      "validation": "Scroll case study into view; observe code typing itself out with syntax colors",
+      "testLevel": "combination",
+      "actions": [
+        "Create components/TypewriterCode.tsx",
+        "Implement character reveal animation tied to viewport",
+        "Apply syntax highlighting progressively",
+        "Add cursor blink at typing position"
+      ]
+    },
+    {
+      "id": "T-380",
+      "name": "Case studies section complete: two example projects showcased",
+      "intent": "Demonstrate real-world technical capabilities",
+      "description": "Create Technical Showcase section with two detailed case studies showing BinaryPets architecture.",
+      "pass": false,
+      "dependencies": [
+        "T-370"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Code typewriter effect works"
+      ],
+      "guarantees": [
+        "Two case studies visible",
+        "Each has problem/architecture/solution",
+        "Code snippets type themselves on scroll"
+      ],
+      "validation": "Scroll through Technical Showcase; observe two case studies with animated code reveals",
+      "testLevel": "integration",
+      "actions": [
+        "Create content for Zimbra email integration case study",
+        "Create content for workflow automation case study",
+        "Add Mermaid diagrams showing FastAPI/LangGraph architecture",
+        "Integrate all components into Technical Showcase section"
+      ]
+    },
+    {
+      "id": "T-400",
+      "name": "Chat UI component works: message bubbles and input",
+      "intent": "Foundation for interactive AI demo feature",
+      "description": "Create chat interface with message history display and input field for user messages.",
+      "pass": false,
+      "dependencies": [
+        "T-110"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Design tokens configured"
+      ],
+      "guarantees": [
+        "Message bubbles display for user and assistant",
+        "Input field accepts text",
+        "Messages scroll properly when overflowing"
+      ],
+      "validation": "Type in chat input; submit message; observe user message bubble appear",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/ChatUI.tsx",
+        "Style message bubbles (user right-aligned, assistant left-aligned)",
+        "Add input field with send button",
+        "Implement auto-scroll to latest message"
+      ]
+    },
+    {
+      "id": "T-410",
+      "name": "Chat state management works: messages stored and updated",
+      "intent": "Manage conversation history for demo chatbot",
+      "description": "Implement chat state with message array, loading indicator, and message submission handler.",
+      "pass": false,
+      "dependencies": [
+        "T-400"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Chat UI component works"
+      ],
+      "guarantees": [
+        "Messages persist in state",
+        "Loading indicator shows during response",
+        "New messages append to history"
+      ],
+      "validation": "Submit multiple messages; verify all messages remain visible; observe loading state between messages",
+      "testLevel": "combination",
+      "actions": [
+        "Create hooks/useChat.ts",
+        "Implement messages array state",
+        "Add isLoading state for pending responses",
+        "Create addMessage and setLoading functions"
+      ]
+    },
+    {
+      "id": "T-420",
+      "name": "Mock AI responses work: demo bot answers predefined questions",
+      "intent": "Enable demo functionality without backend initially",
+      "description": "Implement pattern-matching response system for common questions about BinaryPets services.",
+      "pass": false,
+      "dependencies": [
+        "T-410"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Chat state management works"
+      ],
+      "guarantees": [
+        "Bot responds to 'tech stack' question",
+        "Bot responds to 'services' question",
+        "Unknown questions get fallback response"
+      ],
+      "validation": "Ask 'What tech stack do you use?'; receive relevant response about FastAPI/LangGraph",
+      "testLevel": "combination",
+      "actions": [
+        "Create lib/mockResponses.ts with Q&A patterns",
+        "Implement keyword matching for common questions",
+        "Add artificial delay for realistic feel",
+        "Return fallback for unmatched queries"
+      ]
+    },
+    {
+      "id": "T-430",
+      "name": "Play with a Pet demo complete: interactive chatbot section",
+      "intent": "Let users experience AI agent interaction directly",
+      "description": "Complete 'Play with a Pet' section with embedded chatbot demo trained on portfolio content.",
+      "pass": false,
+      "dependencies": [
+        "T-420",
+        "T-320"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Mock AI responses work",
+        "Glass card component works"
+      ],
+      "guarantees": [
+        "Chat interface visible in dedicated section",
+        "Users can ask questions and receive responses",
+        "Section has proper styling and introduction"
+      ],
+      "validation": "Navigate to demo section; ask 'Can you build an agent for my email server?'; receive helpful response",
+      "testLevel": "integration",
+      "actions": [
+        "Create 'Play with a Pet' section with introduction",
+        "Embed ChatUI in glass-styled container",
+        "Add suggested questions for users to try",
+        "Style section with appropriate spacing and headers"
+      ]
+    },
+    {
+      "id": "T-440",
+      "name": "Contact section works: form with validation",
+      "intent": "Convert interested visitors into leads",
+      "description": "Create contact section with form fields (name, email, message) and client-side validation.",
+      "pass": false,
+      "dependencies": [
+        "T-310"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Scroll-triggered animations work"
+      ],
+      "guarantees": [
+        "Form fields render correctly",
+        "Invalid email shows error",
+        "Submit button disabled when invalid"
+      ],
+      "validation": "Enter invalid email; observe error message; enter valid data; observe submit button enabled",
+      "testLevel": "unit",
+      "actions": [
+        "Create components/ContactForm.tsx",
+        "Add name, email, company, message fields",
+        "Implement email format validation",
+        "Add error message display"
+      ]
+    },
+    {
+      "id": "T-450",
+      "name": "Contact form submits: data posted and confirmation shown",
+      "intent": "Complete lead capture flow",
+      "description": "Implement form submission handler that posts data and shows success/error feedback.",
+      "pass": false,
+      "dependencies": [
+        "T-440"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Contact section works"
+      ],
+      "guarantees": [
+        "Form data is captured on submit",
+        "Success message appears after submission",
+        "Form resets after successful submission"
+      ],
+      "validation": "Fill out valid form; submit; observe success confirmation message",
+      "testLevel": "combination",
+      "actions": [
+        "Add onSubmit handler to form",
+        "Implement submission state (idle, submitting, success, error)",
+        "Show appropriate feedback for each state",
+        "Clear form on success"
+      ]
+    },
+    {
+      "id": "T-460",
+      "name": "Contact section complete: Hire a Trainer CTA",
+      "intent": "Professional contact section with coral accent branding",
+      "description": "Complete contact section with 'Hire a Trainer' branding, form, and alternative contact methods.",
+      "pass": false,
+      "dependencies": [
+        "T-450"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Contact form submits"
+      ],
+      "guarantees": [
+        "Section header with decode effect",
+        "Contact form functional",
+        "Alternative contact info visible (email)"
+      ],
+      "validation": "View contact section; observe 'Hire a Trainer' header, functional form, and email contact option",
+      "testLevel": "integration",
+      "actions": [
+        "Add section header with DecodeText",
+        "Style section with Coral accent colors",
+        "Add direct email contact option",
+        "Apply scroll animations"
+      ]
+    },
+    {
+      "id": "T-500",
+      "name": "Navigation scrolls to sections: smooth anchor links",
+      "intent": "Enable easy navigation through single-page portfolio",
+      "description": "Implement smooth scroll navigation from header links to corresponding page sections.",
+      "pass": false,
+      "dependencies": [
+        "T-240",
+        "T-330",
+        "T-380",
+        "T-430",
+        "T-460"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Hero section complete",
+        "Agent species cards display",
+        "Case studies section complete",
+        "Play with a Pet demo complete",
+        "Contact section complete"
+      ],
+      "guarantees": [
+        "Clicking nav link scrolls to section",
+        "Scroll animation is smooth",
+        "Active section highlighted in nav"
+      ],
+      "validation": "Click 'Services' in nav; observe smooth scroll to agent cards section; verify nav highlights active section",
+      "testLevel": "integration",
+      "actions": [
+        "Add id attributes to each section",
+        "Implement smooth scroll behavior on nav links",
+        "Add scroll spy to highlight active nav item",
+        "Handle mobile menu close after navigation"
+      ]
+    },
+    {
+      "id": "T-510",
+      "name": "Mobile responsiveness complete: all sections work on mobile",
+      "intent": "Portfolio must be accessible on all devices",
+      "description": "Verify and fix responsive behavior for all sections at mobile breakpoints (375px-768px).",
+      "pass": false,
+      "dependencies": [
+        "T-500"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Navigation scrolls to sections"
+      ],
+      "guarantees": [
+        "All sections readable at 375px width",
+        "Touch interactions work for cards",
+        "Mobile menu functions correctly"
+      ],
+      "validation": "View entire site at 375px width; navigate all sections; verify all content is accessible and interactions work",
+      "testLevel": "integration",
+      "actions": [
+        "Test each section at 375px viewport",
+        "Adjust glass card tilt for touch devices",
+        "Verify chat interface fits mobile screen",
+        "Fix any overflow or layout issues"
+      ]
+    },
+    {
+      "id": "T-520",
+      "name": "Performance optimized: animations smooth at 60fps",
+      "intent": "Smooth experience essential for 'wow' factor",
+      "description": "Profile and optimize animation performance to maintain 60fps during all interactions.",
+      "pass": false,
+      "dependencies": [
+        "T-510"
+      ],
+      "complexity": 3,
+      "requires": [
+        "Mobile responsiveness complete"
+      ],
+      "guarantees": [
+        "No frame drops during scroll animations",
+        "Eye tracking maintains 60fps",
+        "Circuit background doesn't cause jank"
+      ],
+      "validation": "Open DevTools Performance panel; scroll through entire site; verify no significant frame drops (>90% frames at 60fps)",
+      "testLevel": "integration",
+      "actions": [
+        "Profile site in Chrome DevTools",
+        "Add will-change hints for animated elements",
+        "Lazy load off-screen section animations",
+        "Reduce circuit SVG complexity if needed"
+      ]
+    },
+    {
+      "id": "T-530",
+      "name": "SEO metadata configured: titles, descriptions, Open Graph",
+      "intent": "Portfolio must be discoverable and shareable",
+      "description": "Add proper metadata for SEO and social sharing including Open Graph tags.",
+      "pass": false,
+      "dependencies": [
+        "T-520"
+      ],
+      "complexity": 2,
+      "requires": [
+        "Performance optimized"
+      ],
+      "guarantees": [
+        "Page title and description set",
+        "Open Graph image configured",
+        "Twitter card metadata present"
+      ],
+      "validation": "View page source; verify presence of title, meta description, og:image, and twitter:card tags",
+      "testLevel": "unit",
+      "actions": [
+        "Configure metadata in app/layout.tsx",
+        "Add Open Graph tags with site preview image",
+        "Add Twitter card metadata",
+        "Create og-image.png for social shares"
+      ]
+    },
+    {
+      "id": "T-540",
+      "name": "All animations checkpoint: visual polish verified",
+      "intent": "Ensure all 'wow' features work together without conflicts",
+      "description": "Comprehensive verification that all animation features work harmoniously together.",
+      "pass": false,
+      "dependencies": [
+        "T-220",
+        "T-230",
+        "T-300",
+        "T-320",
+        "T-340",
+        "T-350",
+        "T-370"
+      ],
+      "complexity": 4,
+      "requires": [
+        "Eyes follow cursor",
+        "Blink animation works",
+        "Binary decode effect works",
+        "Glass card component works",
+        "Circuit background SVG works",
+        "Data packet animation works",
+        "Code typewriter effect works"
+      ],
+      "guarantees": [
+        "Eye tracking doesn't interfere with other animations",
+        "Multiple decode texts can run simultaneously",
+        "Circuit background doesn't block interactions",
+        "No z-index conflicts between animated elements"
+      ],
+      "validation": "Full site walkthrough: verify eye tracking, card tilts, decode effects, circuit animations, and code typewriters all function without conflicts",
+      "testLevel": "integration",
+      "actions": [
+        "Test eye tracking while other animations run",
+        "Verify multiple glass cards tilt independently",
+        "Check circuit background doesn't capture mouse events",
+        "Confirm all animations can run concurrently"
+      ]
+    },
+    {
+      "id": "T-600",
+      "name": "Portfolio deployed: live site accessible",
+      "intent": "Final deliverable must be usable by real visitors",
+      "description": "Deploy complete portfolio to Vercel or similar hosting with production optimizations.",
+      "pass": false,
+      "dependencies": [
+        "T-530",
+        "T-540"
+      ],
+      "complexity": 2,
+      "requires": [
+        "SEO metadata configured",
+        "All animations checkpoint"
+      ],
+      "guarantees": [
+        "Site accessible at public URL",
+        "All features work in production",
+        "HTTPS enabled"
+      ],
+      "validation": "Visit deployed URL; verify all sections load, animations work, chat demo responds, and contact form submits",
+      "testLevel": "integration",
+      "actions": [
+        "Run next build to verify production build succeeds",
+        "Deploy to Vercel via CLI or Git integration",
+        "Verify environment variables if needed",
+        "Test production URL end-to-end"
+      ]
+    },
+    {
+      "id": "T-610",
+      "name": "Full user journey verified: visitor can explore and contact",
+      "intent": "End-to-end proof that portfolio achieves business goal",
+      "description": "Complete user journey test simulating a potential client exploring the site and submitting contact form.",
+      "pass": false,
+      "dependencies": [
+        "T-600"
+      ],
+      "complexity": 4,
+      "requires": [
+        "Portfolio deployed"
+      ],
+      "guarantees": [
+        "User can navigate all sections",
+        "User can interact with demo chatbot",
+        "User can submit contact inquiry",
+        "Experience is compelling and professional"
+      ],
+      "validation": "Complete user journey: land on hero, notice eye tracking, scroll through services, try chatbot demo, view case studies, submit contact form - all without errors",
+      "testLevel": "integration",
+      "actions": [
+        "Perform end-to-end walkthrough as potential client",
+        "Verify all interactive elements respond",
+        "Check all content is visible and readable",
+        "Confirm contact submission flow works"
+      ]
+    }
+  ],
+  "ralph": {
+    "currentTaskId": null,
+    "recommendedNextStepId": "T-100",
+    "history": [],
+    "startedAt": null
+  }
+}
