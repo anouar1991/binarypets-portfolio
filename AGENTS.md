@@ -98,6 +98,10 @@ binaryPets/
 - [T-410] Hook returns addMessage, sendMessage, setLoading, clearMessages, addAssistantResponse for full conversation control
 - [T-410] Unique message IDs generated via timestamp + random suffix: `msg-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
 - [T-410] onRequestResponse callback pattern allows async response handling with automatic loading state management
+- [T-420] Keyword scoring approach: count matches per pattern, sort descending, pick highest-scoring response for better multi-topic queries
+- [T-420] Artificial delay (800-1500ms random) in getMockResponse creates realistic "thinking" feel - simulates actual API latency
+- [T-420] SUGGESTED_QUESTIONS export enables UI integration - display clickable chips that trigger mock responses
+- [T-420] Fallback response guides users toward valid topics rather than "I don't understand" - improves demo experience
 
 ## AnimateOnScroll Component API
 ```
