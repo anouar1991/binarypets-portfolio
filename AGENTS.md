@@ -61,6 +61,30 @@ binaryPets/
 - [T-300] IntersectionObserver with `triggerOnView` prop enables scroll-triggered decode animations
 - [T-300] Binary characters styled with `text-electric-cyan opacity-70` for visual distinction from revealed text
 - [T-300] Cleanup pattern: Store setTimeout/setInterval refs and clear on unmount to prevent memory leaks
+- [T-310] Framer Motion's `whileInView` is a declarative abstraction over IntersectionObserver - more React-idiomatic and auto-handles cleanup
+- [T-310] Use transform-based animations (translateY/translateX/scale) instead of margin/height to prevent layout shift (CLS)
+- [T-310] StaggerContainer + StaggerItem pattern uses `staggerChildren` for coordinated animations without manual delay calculations
+- [T-310] AnimateOnScroll component accepts `variant` prop for presets: fadeUp, fadeDown, fadeLeft, fadeRight, fadeIn, scaleUp
+- [T-310] `viewport={{ once: true, amount: 0.1 }}` triggers animation only once when 10% of element is visible
+
+## AnimateOnScroll Component API
+```
+<AnimateOnScroll
+  variant="fadeUp"      // Preset: fadeUp|fadeDown|fadeLeft|fadeRight|fadeIn|scaleUp
+  duration={0.5}        // Animation duration (seconds)
+  delay={0}             // Animation delay (seconds)
+  threshold={0.1}       // Viewport intersection amount (0-1)
+  once={true}           // Animate only once
+  as="div"              // HTML element type
+>
+  {children}
+</AnimateOnScroll>
+
+<StaggerContainer staggerDelay={0.15}>
+  <StaggerItem>Item 1</StaggerItem>
+  <StaggerItem>Item 2</StaggerItem>
+</StaggerContainer>
+```
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)

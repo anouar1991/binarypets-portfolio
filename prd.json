@@ -246,7 +246,7 @@
       "name": "Scroll-triggered animations work: elements animate on viewport entry",
       "intent": "Creates engaging experience as user scrolls through content",
       "description": "Implement Framer Motion viewport detection to trigger animations when elements scroll into view.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-100"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-310",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300"],
+    "recommendedNextStepId": "T-320",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
