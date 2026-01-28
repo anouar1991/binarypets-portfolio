@@ -273,7 +273,7 @@
       "name": "Glass card component works: 3D tilt with gloss effect",
       "intent": "Premium card style for showcasing agent services",
       "description": "Create glass-morphism card component with 3D tilt effect on hover using Framer Motion.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-110",
         "T-210"
@@ -302,7 +302,7 @@
       "name": "Agent species cards display: four agent types showcased",
       "intent": "Core service offering must be clearly presented",
       "description": "Create 'Meet the Pack' section with four glass cards representing agent types: Retrievers, Watchdogs, Couriers, Architects.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-320",
         "T-300",
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-320",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310"],
+    "recommendedNextStepId": "T-340",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }

@@ -53,8 +53,8 @@ interface AnimateOnScrollProps {
   className?: string;
   /** HTML element to render (default: div) */
   as?: "div" | "section" | "article" | "aside" | "span" | "li" | "p";
-  /** Additional motion props */
-  motionProps?: Omit<HTMLMotionProps<"div">, "initial" | "whileInView" | "viewport" | "variants" | "transition">;
+  /** Additional motion props - uses any to support all element types */
+  motionProps?: Record<string, unknown>;
 }
 
 /**

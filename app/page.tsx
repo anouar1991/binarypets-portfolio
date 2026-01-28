@@ -1,4 +1,5 @@
 import CatLogoAnimated from "@/components/CatLogoAnimated";
+import AgentCards from "@/components/AgentCards";
 
 export default function Home() {
   return (
@@ -45,16 +46,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Services Section */}
-      <section id="services" className="min-h-screen flex items-center justify-center px-4 bg-space-blue-50">
-        <div className="text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-mono font-bold text-electric-cyan mb-6">
-            Meet the Pack
-          </h2>
-          <p className="text-gray-300 font-sans">
-            Our agents come in four species, each specialized for different tasks.
-          </p>
-        </div>
+      {/* Services Section - Meet the Pack */}
+      <section id="services" className="min-h-screen py-20 px-4 bg-space-blue-50">
+        <AgentCards />
       </section>
 
       {/* Case Studies Section */}
