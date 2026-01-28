@@ -76,6 +76,11 @@ binaryPets/
 - [T-350] CSS `offset-path` is problematic with scaled SVGs due to coordinate system mismatch - use SMIL for SVG animations
 - [T-350] Multiple packets per path with staggered `begin` delays (e.g., 0s, 1.5s) create organic data flow appearance
 - [T-350] Packet configs with varying duration/size/opacity add visual depth: larger/brighter dots appear "closer"
+- [T-360] CaseStudy component uses collapsible sections with Framer Motion's AnimatePresence for smooth expand/collapse
+- [T-360] Mermaid.js dynamic import avoids SSR issues - initialize with `startOnLoad: false` and call `mermaid.render()` manually
+- [T-360] prism-react-renderer v2 provides React-friendly syntax highlighting - themes.nightOwl matches the dark space aesthetic
+- [T-360] Mermaid theme variables customize diagram colors: primaryColor, lineColor, mainBkg, nodeBorder for consistent branding
+- [T-360] CodeBlock component shows filename header and line numbers for code credibility
 
 ## AnimateOnScroll Component API
 ```

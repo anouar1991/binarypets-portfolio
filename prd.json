@@ -387,7 +387,7 @@
       "name": "Case study template works: problem/architecture/solution format",
       "intent": "Technical credibility requires detailed case studies",
       "description": "Create case study component with three sections: Problem, Architecture diagram, Solution with code snippets.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-310",
         "T-300"
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-360",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350"],
+    "recommendedNextStepId": "T-370",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
