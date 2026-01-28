@@ -143,6 +143,11 @@ binaryPets/
 - [T-520] DecodeText optimization: Use useMemo for rendered spans, reduce scramble frequency to 30fps (still looks smooth)
 - [T-520] `prefers-reduced-motion` CSS rule respects user accessibility settings - animations disabled or minimized
 - [T-520] Performance validation: Zero long tasks, DOM Content Loaded <300ms, content-visibility active
+- [T-530] Next.js 14+ automatic OG/Twitter image generation: `opengraph-image.tsx` and `twitter-image.tsx` in app/ directory are auto-detected
+- [T-530] metadataBase in Metadata object is CRITICAL for converting relative image URLs to absolute URLs in production
+- [T-530] Title template pattern (`%s | BinaryPets`) allows child pages to have unique titles with consistent branding
+- [T-530] Twitter cards use `summary_large_image` type for maximum visual impact - requires 1200x600+ images
+- [T-530] robots config with googleBot maxImagePreview: "large" tells search engines to use large thumbnails in results
 
 ## AnimateOnScroll Component API
 ```
