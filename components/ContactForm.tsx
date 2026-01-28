@@ -104,7 +104,8 @@ export default function ContactForm({
     if (touched[name]) {
       const updatedData = { ...formData, [name]: value };
       const tempErrors = validateFormField(name, value, updatedData);
-      setErrors((prev) => ({ ...prev, [name]: tempErrors[name] }));
+      const fieldKey = name as keyof FormErrors;
+      setErrors((prev) => ({ ...prev, [fieldKey]: tempErrors[fieldKey] }));
     }
   }
 

@@ -1,21 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
 const navLinks = [
-  { name: "Hero", href: "#hero" },
-  { name: "Services", href: "#services" },
-  { name: "Case Studies", href: "#case-studies" },
-  { name: "Demo", href: "#demo" },
-  { name: "Contact", href: "#contact" },
+  { name: "Hero", href: "#hero", id: "hero" },
+  { name: "Services", href: "#services", id: "services" },
+  { name: "Case Studies", href: "#case-studies", id: "case-studies" },
+  { name: "Demo", href: "#demo", id: "demo" },
+  { name: "Contact", href: "#contact", id: "contact" },
 ];
 
 export default function Layout({ children }: LayoutProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("hero");
+
+  // Smooth scroll handler
+  const handleNavClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace("#", "");
+    const element = document.getElementById(targetId);
+
+    if (element) {
+      const headerOffset = 64; // Height of fixed header
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+
+    // Close mobile menu after navigation
+    setIsMobileMenuOpen(false);
+  }, []);
+
+  // Scroll spy to detect active section
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: "-50% 0px -50% 0px", // Trigger when section is in middle of viewport
+      threshold: 0,
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    // Observe all sections
+    navLinks.forEach((link) => {
+      const element = document.getElementById(link.id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-transparent relative z-10">
@@ -24,7 +75,11 @@ export default function Layout({ children }: LayoutProps) {
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <a href="#hero" className="flex items-center gap-2">
+            <a
+              href="#hero"
+              onClick={(e) => handleNavClick(e, "#hero")}
+              className="flex items-center gap-2"
+            >
               <span className="text-2xl font-mono font-bold text-electric-cyan">
                 BinaryPets
               </span>
@@ -36,7 +91,12 @@ export default function Layout({ children }: LayoutProps) {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="font-mono text-sm text-gray-300 hover:text-electric-cyan transition-colors"
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className={`font-mono text-sm transition-colors ${
+                    activeSection === link.id
+                      ? "text-electric-cyan"
+                      : "text-gray-300 hover:text-electric-cyan"
+                  }`}
                 >
                   {link.name}
                 </a>
@@ -83,8 +143,12 @@ export default function Layout({ children }: LayoutProps) {
                   <a
                     key={link.name}
                     href={link.href}
-                    className="font-mono text-sm text-gray-300 hover:text-electric-cyan transition-colors py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`font-mono text-sm transition-colors py-2 ${
+                      activeSection === link.id
+                        ? "text-electric-cyan"
+                        : "text-gray-300 hover:text-electric-cyan"
+                    }`}
                   >
                     {link.name}
                   </a>
@@ -119,6 +183,7 @@ export default function Layout({ children }: LayoutProps) {
                 <a
                   key={link.name}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="text-sm text-gray-400 hover:text-electric-cyan transition-colors font-sans"
                 >
                   {link.name}

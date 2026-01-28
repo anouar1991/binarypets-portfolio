@@ -121,6 +121,11 @@ binaryPets/
 - [T-460] Coral accent theme for sidebar uses `border-coral/20`, `bg-coral/20`, `border-coral/40` for icon containers
 - [T-460] Staggered AnimateOnScroll delays (0, 0.1s, 0.2s) on header, form, sidebar creates cascading reveal effect
 - [T-460] Both section headers use DecodeText with `triggerOnView` to animate only when scrolled into view
+- [T-500] IntersectionObserver with `-50% 0px -50% 0px` rootMargin triggers scroll spy when section is centered in viewport
+- [T-500] Smooth scroll uses window.scrollTo with `behavior: "smooth"` and 64px header offset for correct positioning
+- [T-500] handleNavClick callback uses e.preventDefault() to intercept default anchor behavior and implement custom smooth scroll
+- [T-500] Active nav state managed via useState + useEffect observer pattern - lighter than scroll event listeners
+- [T-500] TypeScript: When indexing objects with dynamic string keys, cast to `keyof Type` to satisfy strict mode (e.g., `name as keyof FormErrors`)
 
 ## AnimateOnScroll Component API
 ```
