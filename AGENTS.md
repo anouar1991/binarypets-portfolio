@@ -106,6 +106,11 @@ binaryPets/
 - [T-430] GlassCard with reduced maxTilt (5 degrees) works well for interactive content - full tilt (15) can be disorienting for chat interfaces
 - [T-430] Suggested question buttons that call sendMessage() directly provide guided interaction for first-time visitors
 - [T-430] Section-to-section CTAs ("Talk to a Human →" → #contact) maintain user flow through the portfolio journey
+- [T-440] ContactForm uses progressive disclosure for errors - fields show errors only after being "touched" (onBlur), improving UX
+- [T-440] Email validation uses RFC 5322 simplified regex: `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` - practical pattern that catches most invalid formats
+- [T-440] ARIA attributes (aria-invalid, aria-describedby) connect error messages to fields for screen reader accessibility
+- [T-440] Computed `isFormValid` property controls submit button disabled state - re-evaluated on every state change
+- [T-440] ErrorMessage component uses AnimatePresence-style animation (opacity + y transform) for smooth error appearance
 
 ## AnimateOnScroll Component API
 ```
