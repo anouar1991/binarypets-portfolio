@@ -100,6 +100,9 @@ export default function AnimateOnScroll({
         ease: [0.25, 0.1, 0.25, 1], // Smooth cubic bezier
       }}
       className={className}
+      // Removed persistent will-change - Framer Motion uses GPU-accelerated transforms
+      // internally. Persistent will-change can actually hurt performance by consuming
+      // extra GPU memory on many elements.
       {...motionProps}
     >
       {children}

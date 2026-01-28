@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 
 interface DecodeTextProps {
   text: string;
@@ -19,6 +19,14 @@ interface DecodeTextProps {
   triggerOnView?: boolean;
 }
 
+/**
+ * DecodeText - Animated text that decodes from binary to readable text.
+ *
+ * Performance optimizations:
+ * - Uses useMemo to cache rendered spans and avoid re-creating on every frame
+ * - Reduced scramble frequency (30fps instead of 60fps) - still looks smooth
+ * - Uses requestAnimationFrame for smoother timing
+ */
 export default function DecodeText({
   text,
   className = "",
@@ -29,82 +37,81 @@ export default function DecodeText({
   onComplete,
   triggerOnView = false,
 }: DecodeTextProps) {
-  const [displayText, setDisplayText] = useState<string>("");
+  // Track if component has mounted (for SSR hydration compatibility)
+  const [hasMounted, setHasMounted] = useState(false);
+  const [revealedCount, setRevealedCount] = useState<number>(0);
+  const [scrambleKey, setScrambleKey] = useState<number>(0);
   const [isDecoding, setIsDecoding] = useState(false);
   const [hasDecoded, setHasDecoded] = useState(false);
   const containerRef = useRef<HTMLSpanElement>(null);
-  const animationRef = useRef<NodeJS.Timeout | null>(null);
+  const animationRef = useRef<number | null>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Generate random binary character
-  const getRandomBinary = useCallback(() => {
-    return Math.random() > 0.5 ? "1" : "0";
+  // Mark as mounted after first render (SSR hydration fix)
+  useEffect(() => {
+    setHasMounted(true);
   }, []);
 
-  // Generate scrambled text with some characters revealed
-  const generateScrambledText = useCallback(
-    (revealedCount: number) => {
-      return text
-        .split("")
-        .map((char, index) => {
-          // Preserve spaces
-          if (char === " ") return " ";
-          // Reveal characters up to revealedCount
-          if (index < revealedCount) return char;
-          // Scramble remaining characters with binary
-          return getRandomBinary();
-        })
-        .join("");
-    },
-    [text, getRandomBinary]
-  );
+  // Memoize text array to avoid recreating on each render
+  const textChars = useMemo(() => text.split(""), [text]);
 
-  // Main decode animation
+  // Generate stable random binary string (regenerated only when scrambleKey changes)
+  // Only generate random values after mount to avoid SSR hydration mismatch
+  const randomBinary = useMemo(() => {
+    if (!hasMounted) {
+      // Return predictable "0"s for SSR - will update immediately on mount
+      return textChars.map(char => char === " " ? " " : "0");
+    }
+    return textChars.map(char =>
+      char === " " ? " " : (Math.random() > 0.5 ? "1" : "0")
+    );
+  }, [textChars, scrambleKey, hasMounted]);
+
+  // Main decode animation using requestAnimationFrame
   const startDecode = useCallback(() => {
     if (isDecoding || hasDecoded) return;
 
     setIsDecoding(true);
-
-    // Initial state: all binary
-    setDisplayText(generateScrambledText(0));
+    setRevealedCount(0);
 
     let currentIndex = 0;
     const totalChars = text.length;
 
-    // Animation loop for each character
+    // Use reduced frequency for scramble (30fps is visually sufficient)
+    const scrambleInterval = 33; // ~30fps
+    const maxScrambles = Math.ceil(characterDuration / scrambleInterval);
+
     const decodeNextChar = () => {
       if (currentIndex >= totalChars) {
-        // Animation complete
-        setDisplayText(text);
+        setRevealedCount(totalChars);
         setIsDecoding(false);
         setHasDecoded(true);
         onComplete?.();
         return;
       }
 
-      // Scramble effect for current character position
       let scrambleCount = 0;
-      const maxScrambles = Math.floor(characterDuration / 16); // ~60fps
 
-      const scrambleInterval = setInterval(() => {
+      intervalRef.current = setInterval(() => {
         scrambleCount++;
+        // Trigger re-render with new random binary
+        setScrambleKey(k => k + 1);
 
         if (scrambleCount >= maxScrambles) {
-          // Reveal this character
-          clearInterval(scrambleInterval);
+          if (intervalRef.current) clearInterval(intervalRef.current);
           currentIndex++;
-          setDisplayText(generateScrambledText(currentIndex));
+          setRevealedCount(currentIndex);
 
-          // Schedule next character
-          animationRef.current = setTimeout(decodeNextChar, staggerDelay);
-        } else {
-          // Keep scrambling
-          setDisplayText(generateScrambledText(currentIndex));
+          // Use requestAnimationFrame for smoother scheduling
+          animationRef.current = requestAnimationFrame(() => {
+            setTimeout(decodeNextChar, staggerDelay);
+          });
         }
-      }, 16); // ~60fps
+      }, scrambleInterval);
     };
 
     // Start after initial delay
-    animationRef.current = setTimeout(decodeNextChar, delay);
+    setTimeout(decodeNextChar, delay);
   }, [
     text,
     delay,
@@ -112,7 +119,6 @@ export default function DecodeText({
     staggerDelay,
     isDecoding,
     hasDecoded,
-    generateScrambledText,
     onComplete,
   ]);
 
@@ -120,7 +126,10 @@ export default function DecodeText({
   useEffect(() => {
     return () => {
       if (animationRef.current) {
-        clearTimeout(animationRef.current);
+        cancelAnimationFrame(animationRef.current);
+      }
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
       }
     };
   }, []);
@@ -159,8 +168,24 @@ export default function DecodeText({
     };
   }, [triggerOnView, hasDecoded, startDecode]);
 
-  // Show final text if not triggered yet (for SSR/initial render)
-  const showText = displayText || (hasDecoded ? text : text.split("").map((c) => (c === " " ? " " : "0")).join(""));
+  // Memoize the rendered spans to avoid recreating on every render
+  // Only update when revealedCount or randomBinary changes
+  const renderedChars = useMemo(() => {
+    return textChars.map((char, index) => {
+      const isRevealed = index < revealedCount || hasDecoded;
+      const displayChar = isRevealed ? char : (char === " " ? " " : randomBinary[index]);
+      const isBinary = !isRevealed && char !== " ";
+
+      return (
+        <span
+          key={index}
+          className={isBinary ? "text-electric-cyan opacity-70" : ""}
+        >
+          {displayChar}
+        </span>
+      );
+    });
+  }, [textChars, revealedCount, randomBinary, hasDecoded]);
 
   return (
     <span
@@ -168,18 +193,7 @@ export default function DecodeText({
       className={`font-mono ${className}`}
       aria-label={text}
     >
-      {showText.split("").map((char, index) => (
-        <span
-          key={index}
-          className={
-            char !== text[index] && char !== " "
-              ? "text-electric-cyan opacity-70"
-              : ""
-          }
-        >
-          {char}
-        </span>
-      ))}
+      {renderedChars}
     </span>
   );
 }

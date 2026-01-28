@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Performance: Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Performance: GPU acceleration for frequently animated elements */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Performance: content-visibility for lazy rendering of off-screen sections.
+ * This skips layout/paint of sections not in the viewport, improving
+ * initial load and scroll performance significantly. */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 /* Cursor blink animation for typewriter effect */
 @keyframes cursor-blink {
   0%, 50% {
@@ -14,4 +40,16 @@
 
 .animate-cursor-blink {
   animation: cursor-blink 1s step-end infinite;
+}
+
+/* Performance: Smooth scroll without jank */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Performance: Optimize font rendering for smooth animations */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }

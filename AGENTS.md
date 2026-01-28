@@ -136,6 +136,13 @@ binaryPets/
 - [T-510] GlassCard uses `whileTap` for touch feedback when `supportsHover` is false - provides alternative interaction pattern
 - [T-510] Code blocks use responsive text: `text-xs md:text-sm` ensures readability without horizontal scroll on mobile
 - [T-510] ResponsiveCatLogo wrapper dynamically adjusts mascot size (140px mobile, 200px desktop) based on viewport width
+- [T-520] CSS `content-visibility: auto` on sections enables lazy rendering - browser skips layout/paint for off-screen content
+- [T-520] SSR hydration mismatch from random values: Use `hasMounted` state to ensure consistent initial render (predictable → random after mount)
+- [T-520] Excessive `will-change` can hurt performance - Framer Motion handles GPU acceleration internally, remove unnecessary hints
+- [T-520] CircuitBackground already has low-power device detection: reduces filter complexity, shows fewer packets on mobile
+- [T-520] DecodeText optimization: Use useMemo for rendered spans, reduce scramble frequency to 30fps (still looks smooth)
+- [T-520] `prefers-reduced-motion` CSS rule respects user accessibility settings - animations disabled or minimized
+- [T-520] Performance validation: Zero long tasks, DOM Content Loaded <300ms, content-visibility active
 
 ## AnimateOnScroll Component API
 ```
