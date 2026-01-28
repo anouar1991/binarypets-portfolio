@@ -192,7 +192,7 @@
       "name": "Hero section complete: headline, CTA, and animated mascot",
       "intent": "First impression section must be compelling and interactive",
       "description": "Complete hero section with headline, sub-headline, CTA buttons, and the fully animated cat mascot.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-230"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-240",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230"],
+    "recommendedNextStepId": "T-300",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }

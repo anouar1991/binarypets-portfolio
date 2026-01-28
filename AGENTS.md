@@ -52,6 +52,10 @@ binaryPets/
 - [T-230] Eyelids are ellipses slightly larger than eye sockets (+2px rx/ry) with same fill as face for natural appearance
 - [T-230] Blink sequence triggered immediately on idle, then repeated via setInterval while idle continues
 - [T-230] Clear blink interval and reset isBlinking state when mouse moves (isIdle becomes false)
+- [T-240] Hero section layout: centered flex container with vertical stacking (mascot → h1 → h2 → p → CTAs)
+- [T-240] CTA buttons use anchor tags with section hrefs (#services, #contact) for smooth scroll navigation
+- [T-240] Electric cyan CTA: `bg-electric-cyan text-space-blue` | Coral CTA: `bg-coral text-white`
+- [T-240] Drop-shadow glow on buttons using hover state: `hover:shadow-[0_0_20px_rgba(color)]`
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)

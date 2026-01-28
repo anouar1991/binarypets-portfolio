@@ -4,23 +4,44 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section id="hero" className="min-h-screen flex items-center justify-center px-4">
+      <section id="hero" className="min-h-screen flex items-center justify-center px-4 py-20">
         <div className="text-center max-w-4xl mx-auto">
           {/* Cat Mascot with eye tracking animation */}
           <div className="mb-8 flex justify-center">
-            <CatLogoAnimated size={180} className="drop-shadow-[0_0_30px_rgba(0,212,255,0.3)]" />
+            <CatLogoAnimated size={200} className="drop-shadow-[0_0_40px_rgba(0,212,255,0.4)]" />
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-mono font-bold text-electric-cyan mb-6">
+          {/* Brand Name */}
+          <h1 className="text-4xl md:text-5xl font-mono font-bold text-electric-cyan mb-4 tracking-tight">
             BinaryPets
           </h1>
-          <p className="text-xl md:text-2xl font-sans text-gray-300 mb-8">
+
+          {/* Main Headline - T-240 requirement */}
+          <h2 className="text-2xl md:text-4xl font-mono font-semibold text-white mb-6">
             Deploy Your First Digital Companion
-          </p>
-          <p className="text-gray-400 font-sans max-w-2xl mx-auto">
+          </h2>
+
+          {/* Sub-headline describing services */}
+          <p className="text-lg md:text-xl font-sans text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
             Premium AI agents crafted for your business needs. We build intelligent,
-            autonomous agents that transform how your business operates.
+            autonomous companions that transform how your business operates.
           </p>
+
+          {/* CTA Buttons - T-240 requirement: Two CTAs with Electric Cyan and Coral */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a
+              href="#services"
+              className="px-8 py-4 bg-electric-cyan text-space-blue font-mono font-semibold rounded-lg hover:bg-electric-cyan/90 transition-all duration-200 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] min-w-[200px]"
+            >
+              Meet the Pack
+            </a>
+            <a
+              href="#contact"
+              className="px-8 py-4 bg-coral text-white font-mono font-semibold rounded-lg hover:bg-coral/90 transition-all duration-200 hover:shadow-[0_0_20px_rgba(255,127,102,0.5)] min-w-[200px]"
+            >
+              Hire a Trainer
+            </a>
+          </div>
         </div>
       </section>
 
