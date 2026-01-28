@@ -68,8 +68,8 @@ export default function ChatUI({
     <div
       className={`flex flex-col bg-space-blue-50/50 backdrop-blur-sm rounded-xl border border-white/10 overflow-hidden ${className}`}
     >
-      {/* Messages container */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-[300px] max-h-[500px]">
+      {/* Messages container - responsive padding and height constraints */}
+      <div className="flex-1 overflow-y-auto p-3 md:p-4 space-y-3 md:space-y-4 min-h-[250px] md:min-h-[300px] max-h-[400px] md:max-h-[500px]">
         <AnimatePresence initial={false}>
           {messages.map((message) => (
             <MessageBubble key={message.id} message={message} />
@@ -96,10 +96,10 @@ export default function ChatUI({
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input form */}
+      {/* Input form - responsive padding */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 p-4 border-t border-white/10 bg-space-blue-100/30"
+        className="flex items-center gap-2 p-3 md:p-4 border-t border-white/10 bg-space-blue-100/30"
       >
         <input
           ref={inputRef}
@@ -108,12 +108,12 @@ export default function ChatUI({
           onChange={(e) => setInputValue(e.target.value)}
           placeholder={placeholder}
           disabled={isLoading}
-          className="flex-1 bg-space-blue-200/50 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-white/40 font-sans text-sm focus:outline-none focus:border-electric-cyan/50 focus:ring-1 focus:ring-electric-cyan/30 disabled:opacity-50 transition-colors"
+          className="flex-1 min-w-0 bg-space-blue-200/50 border border-white/10 rounded-lg px-3 md:px-4 py-2 md:py-2.5 text-white placeholder-white/40 font-sans text-sm focus:outline-none focus:border-electric-cyan/50 focus:ring-1 focus:ring-electric-cyan/30 disabled:opacity-50 transition-colors"
         />
         <button
           type="submit"
           disabled={!inputValue.trim() || isLoading}
-          className="flex-shrink-0 px-4 py-2.5 bg-electric-cyan text-space-blue font-mono font-semibold text-sm rounded-lg hover:bg-electric-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="flex-shrink-0 px-3 md:px-4 py-2 md:py-2.5 bg-electric-cyan text-space-blue font-mono font-semibold text-sm rounded-lg hover:bg-electric-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           Send
         </button>

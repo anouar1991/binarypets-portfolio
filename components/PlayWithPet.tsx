@@ -30,10 +30,10 @@ export default function PlayWithPet() {
         </p>
       </AnimateOnScroll>
 
-      {/* Chat Demo in Glass Card */}
+      {/* Chat Demo in Glass Card - responsive height for mobile */}
       <AnimateOnScroll variant="scaleUp" delay={0.2}>
         <GlassCard
-          className="p-6"
+          className="p-4 md:p-6"
           maxTilt={5}
           bgColor="rgba(10, 22, 40, 0.7)"
           blurPx={16}
@@ -43,24 +43,24 @@ export default function PlayWithPet() {
             onSendMessage={sendMessage}
             isLoading={isLoading}
             placeholder="Ask me about BinaryPets..."
-            className="h-[400px]"
+            className="h-[350px] md:h-[400px]"
           />
         </GlassCard>
       </AnimateOnScroll>
 
-      {/* Suggested Questions */}
-      <AnimateOnScroll variant="fadeUp" delay={0.4} className="mt-8">
+      {/* Suggested Questions - responsive layout for mobile */}
+      <AnimateOnScroll variant="fadeUp" delay={0.4} className="mt-6 md:mt-8">
         <div className="text-center">
-          <p className="text-sm text-gray-400 font-sans mb-4">
+          <p className="text-sm text-gray-400 font-sans mb-3 md:mb-4">
             Not sure what to ask? Try one of these:
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-2">
             {SUGGESTED_QUESTIONS.slice(0, 4).map((question, index) => (
               <button
                 key={index}
                 onClick={() => sendMessage(question)}
                 disabled={isLoading}
-                className="px-4 py-2 text-sm font-sans bg-space-blue-200/50 text-gray-300 border border-white/10 rounded-lg hover:border-electric-cyan/50 hover:text-electric-cyan transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 md:px-4 py-2 text-xs md:text-sm font-sans bg-space-blue-200/50 text-gray-300 border border-white/10 rounded-lg hover:border-electric-cyan/50 hover:text-electric-cyan transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {question}
               </button>
