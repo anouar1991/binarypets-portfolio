@@ -38,6 +38,10 @@ binaryPets/
 - [T-210] Use requestAnimationFrame with throttling for mouse tracking - ensures 60fps without excessive re-renders
 - [T-210] Passive event listeners (`{ passive: true }`) improve scroll performance when event handler doesn't call preventDefault()
 - [T-210] Store latest position in ref to avoid stale closures in event handlers; update state via RAF for visual sync
+- [T-200] SVG mascot uses `<g id="...">` groups for targetable elements - enables CSS/JS animation targeting
+- [T-200] Eye structure: socket (ellipse) → pupil (circle) → highlight (small circle) for realistic appearance
+- [T-200] Circuit accent on forehead (dots and lines) reinforces the "Binary" tech aesthetic
+- [T-200] Drop-shadow glow effect on SVG: `drop-shadow-[0_0_30px_rgba(0,212,255,0.3)]` for electric cyan aura
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)
@@ -69,3 +73,28 @@ binaryPets/
 **Footer:**
 - bg-space-blue-200 for subtle differentiation
 - Three-column layout: logo | nav links | copyright
+
+## CatLogo SVG Structure
+```
+CatLogo.tsx SVG (200x200 viewBox)
+├── #ears
+│   ├── #left-ear (path - electric-cyan)
+│   ├── #left-ear-inner (path - space-blue-300)
+│   ├── #right-ear (path - electric-cyan)
+│   └── #right-ear-inner (path - space-blue-300)
+├── #body
+│   ├── ellipse (main head - space-blue-300 with cyan stroke)
+│   ├── #nose (path - coral)
+│   ├── #mouth-left, #mouth-right (paths - stroke only)
+│   └── whiskers (lines - cyan/40 opacity)
+├── #left-eye
+│   ├── #left-eye-socket (ellipse - white, 18x20)
+│   ├── #left-eye-pupil (circle r=10 - space-blue) ← ANIMATE THIS
+│   └── #left-eye-highlight (circle r=4 - white)
+├── #right-eye
+│   ├── #right-eye-socket (ellipse - white, 18x20)
+│   ├── #right-eye-pupil (circle r=10 - space-blue) ← ANIMATE THIS
+│   └── #right-eye-highlight (circle r=4 - white)
+└── #circuit-accent (decorative dots/lines - electric-cyan)
+```
+**Eye tracking (T-220):** Animate `#left-eye-pupil` and `#right-eye-pupil` positions within socket bounds.

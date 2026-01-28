@@ -83,7 +83,7 @@
       "name": "Cat logo SVG displays: mascot visible in hero",
       "intent": "The mascot is central to brand identity and animation features",
       "description": "Create or integrate the BinaryPets cat logo as an SVG component with separate elements for eyes, ears, and body.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-120"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-200",
-    "history": ["T-100", "T-110", "T-120", "T-210"],
+    "recommendedNextStepId": "T-220",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
