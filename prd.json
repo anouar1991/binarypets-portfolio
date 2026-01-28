@@ -470,7 +470,7 @@
       "name": "Chat UI component works: message bubbles and input",
       "intent": "Foundation for interactive AI demo feature",
       "description": "Create chat interface with message history display and input field for user messages.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-110"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-400",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370", "T-380"],
+    "recommendedNextStepId": "T-410",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370", "T-380", "T-400"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }

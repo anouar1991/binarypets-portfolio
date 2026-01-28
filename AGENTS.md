@@ -90,6 +90,10 @@ binaryPets/
 - [T-380] CaseStudy `useTypewriter` prop (default true) switches between static CodeBlock and animated TypewriterCode
 - [T-380] Mermaid diagrams render "Loading diagram..." on SSR, then hydrate client-side - this is expected behavior
 - [T-380] MotionValue types from useTransform/useSpring require motion.* elements (e.g., motion.svg) not regular HTML/SVG
+- [T-400] ChatUI component uses Framer Motion AnimatePresence for smooth message enter/exit animations
+- [T-400] Auto-scroll achieved via messagesEndRef.scrollIntoView({ behavior: "smooth" }) triggered in useEffect on [messages, isLoading]
+- [T-400] Message alignment: user messages use `flex-row-reverse` for right-alignment, assistant messages use default flex for left
+- [T-400] Loading indicator uses three animated dots with staggered animation delays for organic "typing" appearance
 
 ## AnimateOnScroll Component API
 ```
