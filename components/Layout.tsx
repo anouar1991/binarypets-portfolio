@@ -177,14 +177,14 @@ export default function Layout({ children }: LayoutProps) {
               </span>
             </div>
 
-            {/* Footer Links */}
-            <div className="flex gap-6">
+            {/* Footer Links - wrap on mobile */}
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
               {navLinks.slice(1).map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-sm text-gray-400 hover:text-electric-cyan transition-colors font-sans"
+                  className="text-xs md:text-sm text-gray-400 hover:text-electric-cyan transition-colors font-sans"
                 >
                   {link.name}
                 </a>

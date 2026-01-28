@@ -88,17 +88,17 @@ export default function TypewriterCode({
   return (
     <div ref={containerRef} className="rounded-lg overflow-hidden border border-electric-cyan/20">
       {filename && (
-        <div className="px-4 py-2 bg-space-blue-200 border-b border-electric-cyan/20 font-mono text-sm text-electric-cyan/70 flex items-center justify-between">
-          <span>{filename}</span>
+        <div className="px-3 md:px-4 py-2 bg-space-blue-200 border-b border-electric-cyan/20 font-mono text-xs md:text-sm text-electric-cyan/70 flex items-center justify-between">
+          <span className="truncate">{filename}</span>
           {isTyping && (
-            <span className="text-xs text-electric-cyan/50">typing...</span>
+            <span className="text-xs text-electric-cyan/50 flex-shrink-0 ml-2">typing...</span>
           )}
         </div>
       )}
       <Highlight theme={themes.nightOwl} code={visibleCode || " "} language={language}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className={`${className} p-4 overflow-x-auto text-sm min-h-[100px] relative`}
+            className={`${className} p-3 md:p-4 overflow-x-auto text-xs md:text-sm min-h-[80px] md:min-h-[100px] relative`}
             style={{ ...style, backgroundColor: "#0d1e36", margin: 0 }}
           >
             {tokens.map((line, lineIndex) => {

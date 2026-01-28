@@ -115,14 +115,14 @@ export function CodeBlock({ code, language, filename }: CodeBlockProps) {
   return (
     <div className="rounded-lg overflow-hidden border border-electric-cyan/20">
       {filename && (
-        <div className="px-4 py-2 bg-space-blue-200 border-b border-electric-cyan/20 font-mono text-sm text-electric-cyan/70">
+        <div className="px-3 md:px-4 py-2 bg-space-blue-200 border-b border-electric-cyan/20 font-mono text-xs md:text-sm text-electric-cyan/70 truncate">
           {filename}
         </div>
       )}
       <Highlight theme={themes.nightOwl} code={code.trim()} language={language}>
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className={`${className} p-4 overflow-x-auto text-sm`}
+            className={`${className} p-3 md:p-4 overflow-x-auto text-xs md:text-sm`}
             style={{ ...style, backgroundColor: "#0d1e36", margin: 0 }}
           >
             {tokens.map((line, i) => (
