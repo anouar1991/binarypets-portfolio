@@ -158,6 +158,7 @@ binaryPets/
 - [T-540] Circuit background must have `pointer-events: none` to prevent blocking clicks on interactive elements below
 - [T-540] Multiple DecodeText components can run simultaneously - each has independent state and useInView observer
 - [T-540] Framer Motion transforms (42+ elements) + CSS transitions (32+ elements) run concurrently at 60fps with existing optimizations
+- [T-540] Verification via Playwright confirms: eye tracking active while typing code, decode effects across multiple sections simultaneously, chat demo responsive through circuit background layer
 
 ## AnimateOnScroll Component API
 ```
