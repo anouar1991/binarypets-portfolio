@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { motion, useSpring } from "framer-motion";
 import { useMousePosition } from "@/hooks/useMousePosition";
 
@@ -17,6 +17,14 @@ const EYE_CONFIG = {
   maxPupilOffset: 6, // Max pixels the pupil can move from center
 };
 
+// Blink animation configuration
+const BLINK_CONFIG = {
+  closeSpeed: 0.08, // Quick close (80ms)
+  holdClosed: 0.05, // Brief hold (50ms)
+  openSpeed: 0.15, // Slower open (150ms)
+  intervalMs: 4000, // Blink every 4s while idle (after initial blink)
+};
+
 /**
  * Animated BinaryPets Cat Mascot
  *
@@ -24,14 +32,17 @@ const EYE_CONFIG = {
  * - Eyes follow cursor position using Framer Motion spring physics
  * - Pupils constrained within eye socket bounds
  * - Smooth 60fps tracking with natural spring easing
+ * - Natural blink animation when mouse is idle for 3+ seconds
  */
 export default function CatLogoAnimated({
   className = "",
   size = 200,
 }: CatLogoAnimatedProps) {
   const svgRef = useRef<SVGSVGElement>(null);
-  const mousePosition = useMousePosition();
+  const { x: mouseX, y: mouseY, isIdle } = useMousePosition({ idleTimeoutMs: 3000 });
   const [svgCenter, setSvgCenter] = useState({ x: 0, y: 0 });
+  const [isBlinking, setIsBlinking] = useState(false);
+  const blinkIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Spring configs for natural eye movement
   const springConfig = { stiffness: 150, damping: 15, mass: 0.5 };
@@ -64,6 +75,42 @@ export default function CatLogoAnimated({
     };
   }, []);
 
+  // Blink animation function
+  const performBlink = useCallback(() => {
+    setIsBlinking(true);
+    // Total blink duration
+    const blinkDuration = (BLINK_CONFIG.closeSpeed + BLINK_CONFIG.holdClosed + BLINK_CONFIG.openSpeed) * 1000;
+    setTimeout(() => {
+      setIsBlinking(false);
+    }, blinkDuration);
+  }, []);
+
+  // Handle idle state - trigger blinks when idle
+  useEffect(() => {
+    if (isIdle) {
+      // Trigger first blink immediately when becoming idle
+      performBlink();
+
+      // Continue blinking at intervals while idle
+      blinkIntervalRef.current = setInterval(() => {
+        performBlink();
+      }, BLINK_CONFIG.intervalMs);
+    } else {
+      // Stop blinking when mouse moves
+      if (blinkIntervalRef.current) {
+        clearInterval(blinkIntervalRef.current);
+        blinkIntervalRef.current = null;
+      }
+      setIsBlinking(false);
+    }
+
+    return () => {
+      if (blinkIntervalRef.current) {
+        clearInterval(blinkIntervalRef.current);
+      }
+    };
+  }, [isIdle, performBlink]);
+
   // Calculate pupil offset based on cursor position
   useEffect(() => {
     if (!svgRef.current) return;
@@ -71,8 +118,8 @@ export default function CatLogoAnimated({
     const scale = size / 200; // Scale factor for viewBox
 
     // Calculate direction vector from SVG center to mouse
-    const dx = mousePosition.x - svgCenter.x;
-    const dy = mousePosition.y - svgCenter.y;
+    const dx = mouseX - svgCenter.x;
+    const dy = mouseY - svgCenter.y;
 
     // Calculate distance for intensity (closer = less movement, far = max movement)
     const distance = Math.sqrt(dx * dx + dy * dy);
@@ -94,7 +141,8 @@ export default function CatLogoAnimated({
     rightPupilX.set(offsetX * scale);
     rightPupilY.set(offsetY * scale);
   }, [
-    mousePosition,
+    mouseX,
+    mouseY,
     svgCenter,
     size,
     leftPupilX,
@@ -246,6 +294,24 @@ export default function CatLogoAnimated({
             translateY: leftPupilY,
           }}
         />
+        {/* Eyelid - animates closed during blink */}
+        <motion.ellipse
+          id="left-eyelid"
+          cx={EYE_CONFIG.left.cx}
+          cy={EYE_CONFIG.left.cy}
+          rx={EYE_CONFIG.left.socketRx + 2}
+          ry={EYE_CONFIG.left.socketRy + 2}
+          className="fill-space-blue-300"
+          initial={{ scaleY: 0 }}
+          animate={{
+            scaleY: isBlinking ? 1 : 0,
+            originY: 0.5
+          }}
+          transition={{
+            duration: isBlinking ? BLINK_CONFIG.closeSpeed : BLINK_CONFIG.openSpeed,
+            ease: isBlinking ? "easeIn" : "easeOut"
+          }}
+        />
       </g>
 
       {/* Right Eye Group - Animated */}
@@ -280,6 +346,24 @@ export default function CatLogoAnimated({
           style={{
             translateX: rightPupilX,
             translateY: rightPupilY,
+          }}
+        />
+        {/* Eyelid - animates closed during blink */}
+        <motion.ellipse
+          id="right-eyelid"
+          cx={EYE_CONFIG.right.cx}
+          cy={EYE_CONFIG.right.cy}
+          rx={EYE_CONFIG.right.socketRx + 2}
+          ry={EYE_CONFIG.right.socketRy + 2}
+          className="fill-space-blue-300"
+          initial={{ scaleY: 0 }}
+          animate={{
+            scaleY: isBlinking ? 1 : 0,
+            originY: 0.5
+          }}
+          transition={{
+            duration: isBlinking ? BLINK_CONFIG.closeSpeed : BLINK_CONFIG.openSpeed,
+            ease: isBlinking ? "easeIn" : "easeOut"
           }}
         />
       </g>

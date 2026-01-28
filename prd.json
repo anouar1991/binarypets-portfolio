@@ -165,7 +165,7 @@
       "name": "Blink animation works: cat blinks when idle",
       "intent": "Adds life to mascot when user isn't moving mouse",
       "description": "Implement idle detection and blink animation that triggers when mouse hasn't moved for 3 seconds.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-220"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-230",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220"],
+    "recommendedNextStepId": "T-240",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }

@@ -47,6 +47,11 @@ binaryPets/
 - [T-220] Constrain pupils with maxPupilOffset constant (6px) - keeps eyes looking natural within socket bounds
 - [T-220] Track SVG element position via getBoundingClientRect() in useEffect with resize/scroll listeners
 - [T-220] Use translateX/translateY on motion.circle style prop for smooth SVG animations (not cx/cy attributes)
+- [T-230] Idle detection via setTimeout in useMousePosition hook - returns { x, y, isIdle } for consumers
+- [T-230] Blink animation uses scaleY transform on eyelid ellipse - 0=open, 1=closed (quick close ~80ms, slower open ~150ms)
+- [T-230] Eyelids are ellipses slightly larger than eye sockets (+2px rx/ry) with same fill as face for natural appearance
+- [T-230] Blink sequence triggered immediately on idle, then repeated via setInterval while idle continues
+- [T-230] Clear blink interval and reset isBlinking state when mouse moves (isIdle becomes false)
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)
@@ -94,12 +99,15 @@ CatLogo.tsx SVG (200x200 viewBox)
 │   └── whiskers (lines - cyan/40 opacity)
 ├── #left-eye
 │   ├── #left-eye-socket (ellipse - white, 18x20)
-│   ├── #left-eye-pupil (circle r=10 - space-blue) ← ANIMATE THIS
-│   └── #left-eye-highlight (circle r=4 - white)
+│   ├── #left-eye-pupil (circle r=10 - space-blue) ← ANIMATES: follows cursor
+│   ├── #left-eye-highlight (circle r=4 - white)
+│   └── #left-eyelid (ellipse 20x22 - space-blue-300) ← ANIMATES: scaleY for blink
 ├── #right-eye
 │   ├── #right-eye-socket (ellipse - white, 18x20)
-│   ├── #right-eye-pupil (circle r=10 - space-blue) ← ANIMATE THIS
-│   └── #right-eye-highlight (circle r=4 - white)
+│   ├── #right-eye-pupil (circle r=10 - space-blue) ← ANIMATES: follows cursor
+│   ├── #right-eye-highlight (circle r=4 - white)
+│   └── #right-eyelid (ellipse 20x22 - space-blue-300) ← ANIMATES: scaleY for blink
 └── #circuit-accent (decorative dots/lines - electric-cyan)
 ```
 **Eye tracking (T-220):** Animate `#left-eye-pupil` and `#right-eye-pupil` positions within socket bounds.
+**Blink (T-230):** Animate `#left-eyelid` and `#right-eyelid` scaleY (0→1→0) when mouse idle for 3+ seconds.
