@@ -846,7 +846,7 @@
       "name": "Full user journey verified: visitor can explore and contact",
       "intent": "End-to-end proof that portfolio achieves business goal",
       "description": "Complete user journey test simulating a potential client exploring the site and submitting contact form.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-600"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-610",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370", "T-380", "T-400", "T-410", "T-420", "T-430", "T-440", "T-450", "T-460", "T-500", "T-510", "T-520", "T-530", "T-540", "T-600"],
+    "recommendedNextStepId": null,
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300", "T-310", "T-320", "T-330", "T-340", "T-350", "T-360", "T-370", "T-380", "T-400", "T-410", "T-420", "T-430", "T-440", "T-450", "T-460", "T-500", "T-510", "T-520", "T-530", "T-540", "T-600", "T-610"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
