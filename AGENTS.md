@@ -72,6 +72,10 @@ binaryPets/
 - [T-340] Fixed positioning with `pointer-events: none` ensures circuit SVG sits behind content without blocking interactions
 - [T-340] Staggered pathLength ranges (e.g., [0, 0.4], [0.1, 0.5]) create sequential drawing effects as user scrolls
 - [T-340] SVG glow effect via filter: `feGaussianBlur` + `feMerge` creates the electric cyan neon appearance
+- [T-350] SMIL `<animateMotion>` + `<mpath href>` is ideal for dots traveling along SVG paths - stays in SVG coordinate system
+- [T-350] CSS `offset-path` is problematic with scaled SVGs due to coordinate system mismatch - use SMIL for SVG animations
+- [T-350] Multiple packets per path with staggered `begin` delays (e.g., 0s, 1.5s) create organic data flow appearance
+- [T-350] Packet configs with varying duration/size/opacity add visual depth: larger/brighter dots appear "closer"
 
 ## AnimateOnScroll Component API
 ```
