@@ -143,11 +143,21 @@ binaryPets/
 - [T-520] DecodeText optimization: Use useMemo for rendered spans, reduce scramble frequency to 30fps (still looks smooth)
 - [T-520] `prefers-reduced-motion` CSS rule respects user accessibility settings - animations disabled or minimized
 - [T-520] Performance validation: Zero long tasks, DOM Content Loaded <300ms, content-visibility active
+- [T-520] IMPORTANT: `will-change: stroke-dashoffset` does NOT help performance - stroke-dashoffset is not a GPU-composited property
+- [T-520] Only `transform` and `opacity` are GPU-composited; `will-change` on other properties increases memory without performance benefit
+- [T-520] Framer Motion's `pathLength` animation handles stroke-dasharray/offset internally - no manual will-change needed
+- [T-520] Test pages (app/test-*/) should be removed before production build - they can cause build failures if dependencies change
+- [T-520] Production build success: 6 static pages, 175KB first load JS, no external API dependencies for static generation
 - [T-530] Next.js 14+ automatic OG/Twitter image generation: `opengraph-image.tsx` and `twitter-image.tsx` in app/ directory are auto-detected
 - [T-530] metadataBase in Metadata object is CRITICAL for converting relative image URLs to absolute URLs in production
 - [T-530] Title template pattern (`%s | BinaryPets`) allows child pages to have unique titles with consistent branding
 - [T-530] Twitter cards use `summary_large_image` type for maximum visual impact - requires 1200x600+ images
 - [T-530] robots config with googleBot maxImagePreview: "large" tells search engines to use large thumbnails in results
+- [T-540] Animation compatibility checklist: pointer-events:none on background layers, proper z-index layering (z-0→z-10→z-50), will-change hints on animated elements
+- [T-540] Concurrent animations verified via static DOM tests (structure) + interactive tests (click/scroll/mouse events)
+- [T-540] Circuit background must have `pointer-events: none` to prevent blocking clicks on interactive elements below
+- [T-540] Multiple DecodeText components can run simultaneously - each has independent state and useInView observer
+- [T-540] Framer Motion transforms (42+ elements) + CSS transitions (32+ elements) run concurrently at 60fps with existing optimizations
 
 ## AnimateOnScroll Component API
 ```
