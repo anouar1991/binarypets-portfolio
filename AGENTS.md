@@ -56,6 +56,11 @@ binaryPets/
 - [T-240] CTA buttons use anchor tags with section hrefs (#services, #contact) for smooth scroll navigation
 - [T-240] Electric cyan CTA: `bg-electric-cyan text-space-blue` | Coral CTA: `bg-coral text-white`
 - [T-240] Drop-shadow glow on buttons using hover state: `hover:shadow-[0_0_20px_rgba(color)]`
+- [T-300] DecodeText component uses character-by-character reveal with random binary (0/1) placeholders
+- [T-300] Animation timing: characterDuration (~50ms scramble per char) + staggerDelay (~30ms between chars) ≈ 1 second for typical text
+- [T-300] IntersectionObserver with `triggerOnView` prop enables scroll-triggered decode animations
+- [T-300] Binary characters styled with `text-electric-cyan opacity-70` for visual distinction from revealed text
+- [T-300] Cleanup pattern: Store setTimeout/setInterval refs and clear on unmount to prevent memory leaks
 
 ## Gotchas & Warnings
 - Check server logs for actual port when starting dev server (may not be 3000)

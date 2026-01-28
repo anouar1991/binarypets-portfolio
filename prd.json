@@ -219,7 +219,7 @@
       "name": "Binary decode effect works: text scrambles into words",
       "intent": "Reinforces 'Binary' brand identity throughout the site",
       "description": "Create reusable text component that animates from random binary characters to final text.",
-      "pass": false,
+      "pass": true,
       "dependencies": [
         "T-110"
       ],
@@ -872,8 +872,8 @@
   ],
   "ralph": {
     "currentTaskId": null,
-    "recommendedNextStepId": "T-300",
-    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240"],
+    "recommendedNextStepId": "T-310",
+    "history": ["T-100", "T-110", "T-120", "T-210", "T-200", "T-220", "T-230", "T-240", "T-300"],
     "startedAt": "2026-01-28T07:50:00Z"
   }
 }
