@@ -116,6 +116,11 @@ binaryPets/
 - [T-450] Submit button reflects state: "Send Message" (idle) → "Sending..." with spinner (submitting) → "Sent!" (success)
 - [T-450] resetForm() clears formData, errors, touched state, and submissionState - call after success timeout
 - [T-450] Error handling with try/catch in handleSubmit captures both sync and async errors from onSubmit callback
+- [T-460] ContactSection wraps ContactForm with section-level styling - keeps form logic isolated while managing layout separately
+- [T-460] Two-column responsive layout (md:grid-cols-5): form takes 3/5, sidebar takes 2/5 - stacks vertically on mobile
+- [T-460] Coral accent theme for sidebar uses `border-coral/20`, `bg-coral/20`, `border-coral/40` for icon containers
+- [T-460] Staggered AnimateOnScroll delays (0, 0.1s, 0.2s) on header, form, sidebar creates cascading reveal effect
+- [T-460] Both section headers use DecodeText with `triggerOnView` to animate only when scrolled into view
 
 ## AnimateOnScroll Component API
 ```
